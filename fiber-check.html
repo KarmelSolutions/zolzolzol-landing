@@ -576,6 +576,37 @@ h1 .reveal--pink::before {
 .lead-note svg { width: 13px; height: 13px; }
 .field__error { margin: 2px 0 0; color: #dc2f3c; font-size: 12.5px; font-weight: 500; }
 
+/* terms consent checkbox */
+.consent { text-align: right; }
+.consent__row { position: relative; display: flex; align-items: center; gap: 10px; padding: 2px 4px; cursor: pointer; font-size: 14px; color: #3a3a44; }
+.consent__row input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.consent__box {
+  flex: none; display: grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 7px;
+  border: 1.5px solid #d6d6de; background: #fff;
+  transition: background .2s, border-color .2s, box-shadow .2s, transform .2s;
+}
+.consent__box svg { width: 13px; height: 13px; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .25s .05s; }
+.consent__row:hover .consent__box { border-color: var(--pink); }
+.consent__row input:checked + .consent__box { background: var(--pink); border-color: var(--pink); box-shadow: 0 4px 12px rgba(238,17,122,.3); }
+.consent__row input:checked + .consent__box svg { stroke-dashoffset: 0; }
+.consent__row input:focus-visible + .consent__box { outline: 2px solid var(--pink); outline-offset: 2px; }
+.consent__link {
+  padding: 0; border: 0; background: none; cursor: pointer;
+  font: inherit; font-weight: 700; color: var(--pink);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.consent__details {
+  margin: 8px 0 0; padding: 10px 14px; border-radius: 12px;
+  background: #fafafc; border: 1px solid #eeeef2;
+  font-size: 13px; line-height: 1.6; color: #5f5f6b;
+  animation: rise .25s ease-out;
+}
+.consent__details p { margin: 0; }
+.consent__details ul { margin: 4px 0; padding-inline-start: 18px; }
+.consent.is-invalid .consent__box { border-color: #dc2f3c; background: #fff6f7; animation: nudge .35s; }
+.consent.is-invalid .consent__text { color: #dc2f3c; }
+
 /* thank-you state inside the card */
 .thanks { text-align: center; padding: 6px 0 4px; animation: rise .4s ease-out; }
 .thanks h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: #161616; }
@@ -607,22 +638,73 @@ h1 .reveal--pink::before {
   .check-badge polyline { animation: none; stroke-dashoffset: 0; }
 }
 
-/* ---- locating overlay ---- */
-.locating {
+/* ---- checking overlay: radar scan around the home + live step list ---- */
+.checking {
   position: fixed; inset: 0; z-index: 60;
   display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
-  padding: 24px 0; background: rgba(250,250,250,.92);
-  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-  animation: locating-in .25s ease-out;
+  padding: 24px 16px; background: rgba(255,255,255,.88);
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  animation: fade-in .25s ease-out;
 }
-@keyframes locating-in { from { opacity: 0; } to { opacity: 1; } }
-.locating__title { font-size: clamp(20px, 3.5vh, 28px); font-weight: 800; margin: 0 0 12px; color: var(--ink); }
-.locating__text { margin: 14px 0 0; color: var(--ink-soft); font-size: 14px; }
-
-.loc-spinner {
-  width: 48px; height: 48px; margin-bottom: 20px;
-  border: 4px solid rgba(238,17,122,.12); border-top-color: var(--pink);
-  border-radius: 50%; animation: spin .8s linear infinite;
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+.scan {
+  position: relative; display: grid; place-items: center;
+  width: clamp(130px, 22vh, 170px); aspect-ratio: 1; margin-bottom: clamp(16px, 3vh, 28px);
+}
+.scan__sweep {
+  position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(from 0deg, rgba(238,17,122,.3), rgba(238,17,122,0) 28%, transparent);
+  -webkit-mask: radial-gradient(closest-side, transparent 36%, #000 37%);
+  mask: radial-gradient(closest-side, transparent 36%, #000 37%);
+  animation: spin 1.8s linear infinite;
+}
+.scan__ring {
+  position: absolute; inset: 0; border-radius: 50%;
+  border: 1.5px solid rgba(238,17,122,.35); opacity: 0;
+  animation: scan-ring 2.4s ease-out infinite;
+}
+.scan__ring--2 { animation-delay: .8s; }
+.scan__ring--3 { animation-delay: 1.6s; }
+@keyframes scan-ring { 0% { transform: scale(.45); opacity: .8; } 100% { transform: scale(1); opacity: 0; } }
+.scan__track { position: absolute; inset: 14%; border-radius: 50%; border: 1px dashed rgba(238,17,122,.28); }
+.scan__orbit { position: absolute; inset: 14%; animation: spin 3s linear infinite reverse; }
+.scan__orbit::before {
+  content: ''; position: absolute; top: -4px; left: 50%; width: 8px; height: 8px; margin-left: -4px;
+  border-radius: 50%; background: var(--pink); box-shadow: 0 0 10px rgba(238,17,122,.8);
+}
+.scan__home {
+  position: relative; display: grid; place-items: center;
+  width: 38%; aspect-ratio: 1; border-radius: 22%;
+  background: linear-gradient(135deg, #ee117a, #ff5fa8); color: #fff;
+  box-shadow: 0 10px 26px rgba(238,17,122,.35);
+  animation: home-breathe 1.8s ease-in-out infinite;
+}
+.scan__home svg { width: 50%; height: 50%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes home-breathe { 50% { transform: scale(1.07); } }
+.checking__title { margin: 0 0 8px; font-size: clamp(20px, 3vh, 26px); font-weight: 800; color: #161616; }
+.checking__addr {
+  max-width: 100%; margin: 0 0 clamp(16px, 2.6vh, 24px); padding: 5px 14px; border-radius: 50px;
+  background: #fdf0f6; color: var(--pink); font-size: 14px; font-weight: 700;
+}
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; width: min(280px, 100%); text-align: right; }
+.steps__item { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #a0a0ab; transition: color .25s; }
+.steps__item.is-active, .steps__item.is-done { color: #161616; }
+.steps__item.is-active { font-weight: 600; }
+.steps__mark {
+  position: relative; flex: none; display: grid; place-items: center;
+  width: 22px; height: 22px; border-radius: 50%; border: 2px solid #e3e3ea;
+}
+.steps__item.is-active .steps__mark { border-color: rgba(238,17,122,.2); border-top-color: var(--pink); animation: spin .8s linear infinite; }
+.steps__item.is-done .steps__mark { border-color: var(--ok); background: var(--ok); animation: step-done .3s ease-out; }
+.steps__item.is-done .steps__mark::after {
+  content: ''; width: 5px; height: 10px; margin-top: -2px;
+  border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+@keyframes step-done { from { transform: scale(.5); } to { transform: none; } }
+.checking__hint { margin: 16px 0 0; font-size: 13.5px; color: #8a8a95; }
+@media (prefers-reduced-motion: reduce) {
+  .scan__sweep, .scan__orbit { animation-duration: 6s; }
+  .scan__ring, .scan__home { animation: none; }
 }
 
 /* ---- mobile ---- */
@@ -841,12 +923,29 @@ h1 { font-size: clamp(30px, min(8.5vw, 7vh), 72px); margin-bottom: clamp(10px, 2
           <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
           <p class="field__error" id="leadPhoneError" role="alert" hidden></p>
         </div>
-        <button type="submit" class="btn" id="leadBtn" style="--d:2">
+        <div class="consent" id="consentWrap" style="--d:2">
+          <label class="consent__row">
+            <input type="checkbox" id="leadConsent">
+            <span class="consent__box" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline pathLength="1" points="20 6 9 17 4 12"/></svg></span>
+            <span class="consent__text">אני מסכים/ה ל<button type="button" class="consent__link" id="consentToggle" aria-expanded="false" aria-controls="consentDetails">תנאי השימוש</button></span>
+          </label>
+          <div class="consent__details" id="consentDetails" hidden>
+            <p>בלחיצה על "שלחו לי הצעה" אני מאשר/ת:</p>
+            <ul>
+              <li>קבלת הצעות מחיר לחבילות תקשורת</li>
+              <li>יצירת קשר טלפוני או בהודעה</li>
+              <li>שמירת הפרטים לצורך מתן השירות</li>
+            </ul>
+            <p>ניתן לבטל בכל עת בפנייה אלינו.</p>
+          </div>
+          <p class="field__error" id="leadConsentError" role="alert" hidden></p>
+        </div>
+        <button type="submit" class="btn" id="leadBtn" style="--d:3">
           <span class="btn__label">שלחו לי הצעה</span>
           <svg class="send btn__label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
           <span class="spinner" aria-hidden="true"></span>
         </button>
-        <p class="lead-note" style="--d:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ללא התחייבות · נחזור אליכם בהקדם</p>
+        <p class="lead-note" style="--d:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ללא התחייבות · נחזור אליכם בהקדם</p>
       </form>
       <p class="form-error" id="leadError" role="alert" hidden></p>
 
@@ -861,11 +960,23 @@ h1 { font-size: clamp(30px, min(8.5vw, 7vh), 72px); margin-bottom: clamp(10px, 2
   </section>
 </main>
 
-<!-- Locating overlay -->
-<div class="locating" id="locating" role="status" aria-live="polite" hidden>
-  <div class="loc-spinner"></div>
-  <p class="locating__title">בודקים לפי המיקום שלכם</p>
-  <p class="locating__text">אשרו גישה למיקום אם הדפדפן מבקש</p>
+<!-- Checking overlay (address and location checks) -->
+<div class="checking" id="checking" role="status" aria-live="polite" hidden>
+  <div class="scan" aria-hidden="true">
+    <span class="scan__sweep"></span>
+    <span class="scan__ring"></span><span class="scan__ring scan__ring--2"></span><span class="scan__ring scan__ring--3"></span>
+    <span class="scan__track"></span>
+    <span class="scan__orbit"></span>
+    <span class="scan__home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg></span>
+  </div>
+  <p class="checking__title">בודקים זמינות סיבים</p>
+  <p class="checking__addr" id="checkingAddr" hidden></p>
+  <ol class="steps">
+    <li class="steps__item"><span class="steps__mark" aria-hidden="true"></span><span class="steps__label"></span></li>
+    <li class="steps__item"><span class="steps__mark" aria-hidden="true"></span><span class="steps__label">בודקים מול תשתית בזק</span></li>
+    <li class="steps__item"><span class="steps__mark" aria-hidden="true"></span><span class="steps__label">בודקים מול תשתית IBC</span></li>
+  </ol>
+  <p class="checking__hint" id="checkingHint" hidden></p>
 </div>
 
 <script>
@@ -946,16 +1057,40 @@ document.getElementById('checkForm').addEventListener('submit', function(e) {
   }
   errEl.hidden = true;
   var btn = document.getElementById('checkBtn');
-  btn.classList.add('is-loading');
   btn.disabled = true;
-
-  setTimeout(function() {
-    btn.classList.remove('is-loading');
+  var addr = street + ' ' + houseNum + ', ' + city;
+  checkingStart(addr, 'מאתרים את הכתובת');
+  wait(800).then(function() { return checkingFinish(); }).then(function() {
     btn.disabled = false;
     geo = null;
-    showResult(street + ' ' + houseNum + ', ' + city);
-  }, 1500);
+    showResult(addr);
+  });
 });
+
+/* ---- checking overlay: step 1 runs a real task (or a short pause), steps 2-3 follow on a timer ---- */
+function wait(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
+function checkingSteps() { return document.querySelectorAll('#checking .steps__item'); }
+function setText(id, text) { var el = document.getElementById(id); el.textContent = text || ''; el.hidden = !text; }
+function checkingStart(addrText, firstLabel, hint) {
+  var steps = checkingSteps();
+  setText('checkingAddr', addrText);
+  setText('checkingHint', hint);
+  steps[0].querySelector('.steps__label').textContent = firstLabel;
+  steps.forEach(function(s) { s.className = 'steps__item'; });
+  steps[0].classList.add('is-active');
+  document.getElementById('checking').hidden = false;
+}
+function checkingFinish(addrText) {
+  var steps = checkingSteps();
+  if (addrText) setText('checkingAddr', addrText);
+  setText('checkingHint', '');
+  steps[0].className = 'steps__item is-done';
+  steps[1].classList.add('is-active');
+  return wait(900)
+    .then(function() { steps[1].className = 'steps__item is-done'; steps[2].classList.add('is-active'); return wait(900); })
+    .then(function() { steps[2].className = 'steps__item is-done'; return wait(450); })
+    .then(function() { document.getElementById('checking').hidden = true; });
+}
 
 /* ---- address suggestions from data.gov.il (Israel's public settlements & streets registry) ---- */
 var GOV_API = 'https://data.gov.il/api/3/action/datastore_search';
@@ -1134,32 +1269,30 @@ document.querySelectorAll('.field input').forEach(function(inp) {
 });
 
 document.getElementById('locateBtn').addEventListener('click', function() {
-  var overlay = document.getElementById('locating');
-  overlay.hidden = false;
-
+  var errEl = document.getElementById('checkError');
   if (!navigator.geolocation) {
-    overlay.hidden = true;
-    var errEl = document.getElementById('checkError');
     errEl.textContent = 'הדפדפן לא תומך באיתור מיקום';
     errEl.hidden = false;
     return;
   }
+  checkingStart('', 'מאתרים את המיקום שלכם', 'אשרו גישה למיקום אם הדפדפן מבקש');
 
   navigator.geolocation.getCurrentPosition(
     function(pos) {
       geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       reverseGeocode(geo).then(function(a) {
-        overlay.hidden = true;
-        if (!a) { showResult('לפי המיקום שלכם'); return; }
-        document.getElementById('city').value = a.city;
-        document.getElementById('street').value = a.street;
-        document.getElementById('houseNum').value = a.num;
-        showResult([a.street + (a.num ? ' ' + a.num : ''), a.city].filter(function(s) { return s.trim(); }).join(', '));
+        var text = 'לפי המיקום שלכם';
+        if (a) {
+          document.getElementById('city').value = a.city;
+          document.getElementById('street').value = a.street;
+          document.getElementById('houseNum').value = a.num;
+          text = [a.street + (a.num ? ' ' + a.num : ''), a.city].filter(function(s) { return s.trim(); }).join(', ');
+        }
+        return checkingFinish(text).then(function() { showResult(text); });
       });
     },
     function() {
-      overlay.hidden = true;
-      var errEl = document.getElementById('checkError');
+      document.getElementById('checking').hidden = true;
       errEl.textContent = 'לא הצלחנו לאתר את המיקום. נסו להזין כתובת ידנית.';
       errEl.hidden = false;
     },
@@ -1181,6 +1314,16 @@ document.getElementById('leadForm').addEventListener('submit', function(e) {
 
   if (!name) { nameErr.textContent = 'נא להזין שם מלא'; nameErr.hidden = false; nameField.classList.add('is-invalid'); return; }
   if (!phone || phone.length < 9) { phoneErr.textContent = 'נא להזין מספר טלפון תקין'; phoneErr.hidden = false; phoneField.classList.add('is-invalid'); return; }
+  var consentWrap = document.getElementById('consentWrap');
+  var consentErr = document.getElementById('leadConsentError');
+  consentWrap.classList.remove('is-invalid'); consentErr.hidden = true;
+  if (!document.getElementById('leadConsent').checked) {
+    void consentWrap.offsetWidth; // restart the shake if it was already showing
+    consentWrap.classList.add('is-invalid');
+    consentErr.textContent = 'יש לאשר את תנאי השימוש כדי להמשיך';
+    consentErr.hidden = false;
+    return;
+  }
 
   var btn = document.getElementById('leadBtn');
   btn.classList.add('is-loading');
@@ -1201,7 +1344,8 @@ document.getElementById('leadForm').addEventListener('submit', function(e) {
           houseNum: document.getElementById('houseNum').value.trim(),
           apartment: document.getElementById('apartment').value.trim()
         },
-        location: geo
+        location: geo,
+        termsAccepted: true
       }
     })
   }).catch(function() {});
@@ -1216,7 +1360,24 @@ document.getElementById('leadForm').addEventListener('submit', function(e) {
   }, 800);
 });
 
+document.getElementById('consentToggle').addEventListener('click', function(e) {
+  e.preventDefault();
+  var d = document.getElementById('consentDetails');
+  d.hidden = !d.hidden;
+  this.setAttribute('aria-expanded', String(!d.hidden));
+});
+document.getElementById('leadConsent').addEventListener('change', function() {
+  if (this.checked) {
+    document.getElementById('consentWrap').classList.remove('is-invalid');
+    document.getElementById('leadConsentError').hidden = true;
+  }
+});
+
 document.getElementById('againBtn').addEventListener('click', function() {
+  document.getElementById('leadConsent').checked = false;
+  document.getElementById('consentDetails').hidden = true;
+  document.getElementById('consentWrap').classList.remove('is-invalid');
+  document.getElementById('leadConsentError').hidden = true;
   document.getElementById('result').hidden = true;
   document.getElementById('intro').style.display = '';
   document.getElementById('checkRow').style.display = '';

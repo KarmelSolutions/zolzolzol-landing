@@ -1,5 +1,8 @@
 {
   "rewrites": [
+    { "source": "/", "has": [{ "type": "host", "value": "zolzol-cellcom.vercel.app" }], "destination": "/cellcom.html" },
+    { "source": "/", "has": [{ "type": "host", "value": "zolzol-cellcom-ar.vercel.app" }], "destination": "/cellcom-ar.html" },
+    { "source": "/", "has": [{ "type": "host", "value": "zolzol-cellcom-ru.vercel.app" }], "destination": "/cellcom-ru.html" },
     { "source": "/", "destination": "/landing.html" }
   ]
 }

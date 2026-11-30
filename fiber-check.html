@@ -27,9 +27,9 @@
 [hidden] { display: none !important; }
 html, body { margin: 0; }
 body {
-  height: 100vh; height: 100dvh;
+  min-height: 100vh; min-height: 100dvh;
   display: flex; flex-direction: column;
-  overflow: hidden;
+  overflow-x: hidden;
   background: #ffffff;
   color: var(--ink);
   font-family: 'Heebo', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
@@ -94,10 +94,9 @@ body {
 .logo img { height: clamp(52px, 9vh, 80px); display: block; filter: drop-shadow(0 4px 12px rgba(238,17,122,.12)); }
 
 .hero {
-  flex: 1; min-height: 0;
+  flex: 1 0 auto;
   display: flex; flex-direction: column; justify-content: center;
   padding: clamp(10px, 2.5vh, 32px) 0 clamp(16px, 5vh, 64px);
-  overflow-y: auto;
 }
 
 /* ---- intro ---- */
@@ -274,7 +273,8 @@ h1 .reveal--pink::before {
   width: 100%; padding: 2px 0; border: 0; outline: 0; background: transparent;
   font: inherit; font-size: 19px; font-weight: 700; color: #161616;
 }
-.field.has-ico input { padding-inline-end: 34px; }
+.field.has-ico input { padding-left: 34px; }
+.field input[type="tel"] { direction: ltr; text-align: right; }
 .field input::placeholder { color: #b4b4bd; font-weight: 500; }
 .field .ico {
   position: absolute; inset-inline-end: 16px; top: 50%;
@@ -409,68 +409,203 @@ h1 .reveal--pink::before {
 .form-error { margin: 12px 4px 0; color: #dc2f3c; font-size: 14px; font-weight: 500; }
 
 /* ---- result ---- */
-.result { animation: rise .4s ease-out; --state: var(--ok); }
+.result { width: 100%; max-width: 480px; margin-inline: auto; text-align: center; animation: rise .5s cubic-bezier(.16,1,.3,1); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 
-.result__status {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
-  margin: 0 0 clamp(10px, 2vh, 18px);
+/* animated green check */
+.check-badge {
+  position: relative; display: grid; place-items: center;
+  width: clamp(46px, 6.5vh, 68px); height: clamp(46px, 6.5vh, 68px); margin: 0 auto clamp(8px, 1.5vh, 16px);
+  border-radius: 50%; background: linear-gradient(135deg, #1fbf83, #3ddc9f);
+  box-shadow: 0 10px 30px rgba(34,197,139,.35);
+  animation: pop .6s cubic-bezier(.34,1.56,.64,1) both;
 }
-.result__pill {
-  display: inline-flex; align-items: center; gap: 8px;
-  padding: 8px 16px; border-radius: 50px;
-  background: rgba(34,197,139,.1); border: 1px solid rgba(34,197,139,.2);
-  font-size: 14px; font-weight: 700; color: #15a35f;
+.check-badge::before {
+  content: ''; position: absolute; inset: -8px; border-radius: 50%;
+  border: 2px solid rgba(34,197,139,.35); opacity: 0;
+  animation: ring 2.4s .6s ease-out infinite;
 }
-.result__dot {
-  width: 8px; height: 8px; border-radius: 50%;
-  background: var(--ok);
-  animation: dot-pulse 1.5s ease-in-out infinite;
+.check-badge svg { width: 50%; height: 50%; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.check-badge polyline { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw .5s .45s ease-out forwards; }
+.check-badge--sm { width: 48px; height: 48px; margin-bottom: 10px; }
+
+/* 1. the checked address, front and center */
+.addr-card {
+  position: relative; overflow: hidden;
+  display: flex; align-items: center; gap: 12px; text-align: right;
+  padding: clamp(10px, 1.6vh, 14px) clamp(12px, 1.8vh, 16px);
+  background: #fff; border: 1px solid #eeeef2; border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(40,10,30,.07);
+  animation: rise .5s cubic-bezier(.16,1,.3,1) both;
+}
+/* one light sweep across the card when it appears */
+.addr-card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.9) 50%, transparent 65%);
+  transform: translateX(100%);
+  animation: sweep-once 1.2s .5s ease-in-out both;
+}
+@keyframes sweep-once { from { transform: translateX(100%); } to { transform: translateX(-100%); } }
+.addr-card__pin {
+  flex: none; display: grid; place-items: center;
+  width: clamp(40px, 5.6vh, 48px); height: clamp(40px, 5.6vh, 48px); border-radius: 14px;
+  background: linear-gradient(135deg, #ee117a, #ff5fa8);
+  box-shadow: 0 6px 16px rgba(238,17,122,.3);
+  animation: pin-drop .7s .15s cubic-bezier(.34,1.56,.64,1) both;
+}
+.addr-card__pin svg { width: 46%; height: 46%; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes pin-drop { from { opacity: 0; transform: translateY(-14px) scale(.7); } to { opacity: 1; transform: none; } }
+.addr-card__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.addr-card__label { font-size: 12px; font-weight: 600; color: #9a9aa5; }
+/* one line; script shrinks the font to fit before ever wrapping */
+.addr-card__value { font-size: clamp(16px, 2.3vh, 19px); font-weight: 800; color: #161616; white-space: nowrap; line-height: 1.35; }
+
+/* fiber status: network node -> fiber line lights up -> home turns green (or red when there is no fiber) */
+.fs { width: 200px; max-width: 100%; margin: 0 auto clamp(12px, 2vh, 18px); }
+.fs__track { display: flex; align-items: center; gap: 8px; }
+.fs__node, .fs__home {
+  position: relative; flex: none; display: grid; place-items: center;
+  width: 40px; height: 40px; border-radius: 13px;
+}
+.fs svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.fs__node svg, .fs__home > svg { width: 50%; height: 50%; }
+.fs__node { background: #fdf0f6; color: var(--pink); border: 1px solid rgba(238,17,122,.16); animation: pop .5s cubic-bezier(.34,1.56,.64,1) both; }
+.fs__home {
+  background: #fff; color: #b4b4bd; border: 1.5px solid #ececf1;
+  animation: pop .5s .1s cubic-bezier(.34,1.56,.64,1) both, home-on .5s 1.05s ease-out forwards;
+}
+@keyframes home-on { to { background: linear-gradient(135deg, #1fbf83, #3ddc9f); color: #fff; border-color: transparent; box-shadow: 0 8px 22px rgba(34,197,139,.35); } }
+.fs__home::after {
+  content: ''; position: absolute; inset: -5px; border-radius: 17px;
+  border: 1.5px solid rgba(34,197,139,.4); opacity: 0;
+  animation: ring 2.4s 1.5s ease-out infinite;
+}
+.fs__badge {
+  position: absolute; top: -6px; left: -6px; display: grid; place-items: center;
+  width: 18px; height: 18px; border-radius: 50%; background: #fff; color: #12945a;
+  box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  transform: scale(0); animation: badge-in .4s 1.35s cubic-bezier(.34,1.56,.64,1) forwards;
+}
+.fs__badge svg { width: 11px; height: 11px; stroke-width: 3.4; }
+.fs__no { display: none; }
+@keyframes badge-in { to { transform: scale(1); } }
+.fs__line {
+  position: relative; flex: 1; height: 3px; border-radius: 3px; overflow: hidden;
+  background: repeating-linear-gradient(90deg, rgba(238,17,122,.22) 0 6px, transparent 6px 11px);
+}
+.fs__line::before {
+  content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 0;
+  background: linear-gradient(270deg, #ee117a, #1fbf83);
+  animation: fill-line 1s .15s ease-in-out forwards;
+}
+@keyframes fill-line { to { width: 100%; } }
+.fs__pulse {
+  position: absolute; top: 0; bottom: 0; right: -40px; width: 40px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.95), transparent);
+  animation: pulse-run 1.6s 1.3s linear infinite;
+}
+@keyframes pulse-run { from { right: -40px; } to { right: 100%; } }
+.fs__label {
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  margin: 10px 0 0; white-space: nowrap;
+  font-size: 14.5px; font-weight: 700; color: #12945a;
+  animation: rise .5s 1.35s cubic-bezier(.16,1,.3,1) both;
+}
+.fs__label::before {
+  content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: currentColor;
+  box-shadow: 0 0 0 3px rgba(34,197,139,.18); animation: dot-pulse 1.5s ease-in-out infinite;
 }
 @keyframes dot-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
-.result__address { color: var(--ink-soft); font-size: 15px; }
+/* no fiber at this address */
+.fs.is-none .fs__home { animation-name: pop, home-off; }
+@keyframes home-off { to { background: #fff1f2; color: #dc2f3c; border-color: rgba(220,47,60,.35); } }
+.fs.is-none .fs__home::after, .fs.is-none .fs__pulse { display: none; }
+.fs.is-none .fs__line::before { background: linear-gradient(270deg, #ee117a, #c9c9d1); animation-name: fill-half; }
+@keyframes fill-half { to { width: 55%; } }
+.fs.is-none .fs__badge { color: #dc2f3c; }
+.fs.is-none .fs__yes { display: none; }
+.fs.is-none .fs__no { display: block; }
+.fs.is-none .fs__label { color: #dc2f3c; }
+.fs.is-none .fs__label::before { box-shadow: 0 0 0 4px rgba(220,47,60,.15); }
 
+/* 2. the pitch */
 .result h2 {
-  font-weight: 800;
-  font-size: clamp(22px, 4vh, 36px);
-  margin: 0 0 clamp(6px, 1.4vh, 12px);
-  color: var(--ink);
+  font-size: clamp(26px, min(7.5vw, 4.8vh), 44px); font-weight: 800;
+  letter-spacing: -1px; line-height: 1.12; text-wrap: balance;
+  margin: clamp(12px, 2.4vh, 24px) 0 clamp(6px, 1.2vh, 12px); color: #161616;
+  animation: rise .6s .15s cubic-bezier(.16,1,.3,1) both;
 }
-.result__text { color: var(--ink-soft); font-size: 15px; line-height: 1.65; margin: 0 0 clamp(14px, 3vh, 28px); }
+.result h2 em {
+  font-style: normal;
+  background: linear-gradient(90deg, #ee117a, #ff5fa8);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+}
+.result__lead {
+  max-width: 420px; margin: 0 auto clamp(14px, 2.4vh, 22px);
+  font-size: clamp(14px, 2vh, 16.5px); line-height: 1.6; color: #5f5f6b; text-wrap: balance;
+  animation: rise .6s .25s cubic-bezier(.16,1,.3,1) both;
+}
+.result__lead b { color: #161616; font-weight: 700; }
 
-/* lead form */
-.bar--lead {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  margin-bottom: 14px;
+/* 3. lead form card with a slowly turning gradient border */
+@property --spin { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+.lead-card {
+  position: relative; text-align: right;
+  background: #fff; border-radius: 24px;
+  padding: clamp(14px, 2.2vh, 22px);
+  box-shadow: 0 18px 50px rgba(238,17,122,.14), 0 2px 6px rgba(0,0,0,.04);
+  animation: rise .6s .35s cubic-bezier(.16,1,.3,1) both;
 }
-.field__error { margin: 4px 0 0; color: #dc2f3c; font-size: 13px; font-weight: 500; }
-.bar--lead { animation: none; }
+.lead-card::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.5px; pointer-events: none;
+  background: conic-gradient(from var(--spin), #ee117a, #ffd3e6, #ff5fa8, #ffe6f1, #ee117a);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: spin-border 5s linear infinite;
+}
+@keyframes spin-border { to { --spin: 360deg; } }
+.lead-form { display: grid; gap: clamp(10px, 1.5vh, 12px); }
+.lead-form > * { animation: rise .5s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(.45s + var(--d, 0) * .08s); }
+.lead-form .btn { width: 100%; min-height: clamp(48px, 6.4vh, 56px); margin-top: 2px; animation: rise .5s cubic-bezier(.16,1,.3,1) both, btn-glow 2.8s ease-in-out infinite; animation-delay: calc(.45s + var(--d, 0) * .08s), 1.2s; }
+.lead-form .btn .send { width: 18px; height: 18px; transition: transform .3s; }
+.lead-form .btn:hover .send { transform: translate(-4px, -2px); }
+.lead-note {
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+  margin: 0; font-size: 12.5px; color: #9a9aa5;
+}
+.lead-note svg { width: 13px; height: 13px; }
+.field__error { margin: 2px 0 0; color: #dc2f3c; font-size: 12.5px; font-weight: 500; }
 
-/* thanks */
-.thanks {
-  display: flex; align-items: flex-start; gap: 14px;
-  padding: 18px 20px; border-radius: 14px;
-  background: rgba(34,197,139,.08); border: 1px solid rgba(34,197,139,.15);
-  margin-bottom: 14px; animation: rise .4s ease-out;
-}
-.thanks__check {
-  flex: none; width: 28px; height: 28px; border-radius: 50%;
-  background: var(--ok); display: grid; place-items: center;
-}
-.thanks__check::after {
-  content: ''; width: 6px; height: 11px; margin-top: -2px;
-  border: solid #fff; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
-}
-.thanks p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--ink); }
-.thanks strong { font-weight: 800; }
+/* thank-you state inside the card */
+.thanks { text-align: center; padding: 6px 0 4px; animation: rise .4s ease-out; }
+.thanks h3 { margin: 0 0 6px; font-size: 20px; font-weight: 800; color: #161616; }
+.thanks p { margin: 0; font-size: 14.5px; line-height: 1.6; color: #6e6e78; }
 
+/* 4. check another address */
 .again {
-  background: transparent; border: 1.5px solid var(--line); border-radius: 12px;
-  padding: 12px 24px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink-soft);
-  cursor: pointer; transition: all .15s;
+  display: inline-flex; align-items: center; gap: 10px;
+  margin-top: clamp(12px, 2vh, 20px); padding: 6px 18px 6px 6px;
+  background: #fff; border: 1.5px solid #ececf1; border-radius: 50px;
+  box-shadow: 0 4px 14px rgba(0,0,0,.04);
+  font: inherit; font-size: 14.5px; font-weight: 700; color: #3a3a44;
+  cursor: pointer; transition: color .2s, border-color .2s, transform .2s, box-shadow .2s;
+  animation: rise .6s .6s cubic-bezier(.16,1,.3,1) both;
 }
-.again:hover { border-color: var(--pink); color: var(--pink); background: rgba(238,17,122,.04); }
+.again__ico {
+  display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: #fdf0f6; color: var(--pink); transition: background .2s, color .2s;
+}
+.again svg { width: 16px; height: 16px; transition: transform .5s cubic-bezier(.34,1.56,.64,1); }
+.again:hover { color: var(--pink); border-color: rgba(238,17,122,.4); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(238,17,122,.12); }
+.again:hover .again__ico { background: var(--pink); color: #fff; }
+.again:hover svg { transform: rotate(-360deg); }
+.again:active { transform: scale(.97); }
+@media (prefers-reduced-motion: reduce) {
+  .fs__node, .fs__home::after, .fs__pulse, .fs__label, .fs__label::before,
+  .check-badge, .check-badge::before, .addr-card, .addr-card::after, .addr-card__pin, .result h2, .result__lead,
+  .lead-card, .lead-card::before, .lead-form > *, .lead-form .btn, .again { animation: none; }
+  .check-badge polyline { animation: none; stroke-dashoffset: 0; }
+}
 
 /* ---- locating overlay ---- */
 .locating {
@@ -499,8 +634,6 @@ h1 .reveal--pink::before {
   .locate { flex-direction: column; gap: 14px; }
   .locate__or { flex-direction: row; gap: 12px; }
   .locate__or::before, .locate__or::after { width: auto; height: 1px; flex: 1; }
-  .bar--lead { grid-template-columns: 1fr; }
-  .bar--lead .btn-cell { grid-column: 1; }
   h1 { font-size: clamp(34px, 10vw, 50px); }
   .intro { text-align: center; }
 }
@@ -513,7 +646,6 @@ h1 { font-size: clamp(30px, min(8.5vw, 7vh), 72px); margin-bottom: clamp(10px, 2
 .subtitle { font-size: clamp(13.5px, 1.95vh, 17.5px); line-height: 1.65; margin-bottom: clamp(14px, 2.8vh, 28px); }
 .perks { margin-bottom: clamp(18px, 3.6vh, 40px); gap: 0; }
 .perks li { gap: clamp(6px, 1vh, 10px); font-size: clamp(12px, 1.7vh, 14.5px); padding-inline: clamp(8px, 3.5vw, 34px); }
-.hero { overflow-x: hidden; }
 .hero > * { min-width: 0; }
 .perks li + li { border-inline-start: 1px solid rgba(238,17,122,.12); }
 .perk-ico { width: clamp(34px, 5vh, 50px); height: clamp(34px, 5vh, 50px); border-radius: clamp(11px, 1.6vh, 16px); }
@@ -533,9 +665,10 @@ h1 { font-size: clamp(30px, min(8.5vw, 7vh), 72px); margin-bottom: clamp(10px, 2
   .bar .field--city, .bar .field--street { grid-column: auto; }
   h1 { font-size: clamp(28px, min(10vw, 5.4vh), 50px); }
   .field { padding-inline: 12px; }
-  .field.has-ico input { padding-inline-end: 26px; }
+  .field.has-ico input { padding-left: 26px; }
   .field .ico { inset-inline-end: 10px; width: 18px; height: 18px; }
 }
+@media (max-height: 700px) { .lead-note { display: none; } .result h2 { margin-top: 10px; } }
 /* small phones (e.g. iPhone SE 1st gen, 320x568): tighter spacing so everything still fits */
 @media (max-height: 620px) {
   .top { padding-top: 6px; gap: 6px; }
@@ -552,11 +685,17 @@ h1 { font-size: clamp(30px, min(8.5vw, 7vh), 72px); margin-bottom: clamp(10px, 2
   .check-row { gap: 10px; }
   .locate { gap: 8px; }
   .locate > button { min-height: 42px; }
-}
-/* very short screens (landscape phones): allow scrolling rather than clipping */
-@media (max-height: 560px) {
-  body { overflow: auto; height: auto; min-height: 100dvh; }
-  .hero { overflow: visible; }
+  .result h2 { font-size: 22px; margin: 10px 0 4px; }
+  .fs { margin-bottom: 8px; }
+  .fs__node, .fs__home { width: 34px; height: 34px; border-radius: 11px; }
+  .fs__label { margin-top: 6px; font-size: 13.5px; }
+  .result__lead { font-size: 13px; margin-bottom: 10px; }
+  .addr-card { padding: 8px 10px; }
+  .addr-card__pin { width: 36px; height: 36px; }
+  .lead-card { padding: 12px; }
+  .lead-form { gap: 8px; }
+  .lead-form .btn { min-height: 44px; }
+  .again { margin-top: 8px; }
 }
 </style>
 </head>
@@ -665,39 +804,60 @@ h1 { font-size: clamp(30px, min(8.5vw, 7vh), 72px); margin-bottom: clamp(10px, 2
 
   <!-- Result + Lead -->
   <section class="result" id="result" hidden aria-live="polite">
-    <div class="result__status">
-      <span class="result__pill"><span class="result__dot" aria-hidden="true"></span><strong id="resultBadge"></strong></span>
-      <span class="result__address" id="resultAddress"></span>
+    <div class="fs" id="fiberStatus">
+      <div class="fs__track" aria-hidden="true">
+        <span class="fs__node"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5v4.5M12 12l-5.2 5M12 12l5.2 5"/></svg></span>
+        <span class="fs__line"><span class="fs__pulse"></span></span>
+        <span class="fs__home">
+          <svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>
+          <span class="fs__badge"><svg class="fs__yes" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><svg class="fs__no" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+        </span>
+      </div>
+      <p class="fs__label" id="fsLabel"></p>
     </div>
-    <h2 id="resultTitle"></h2>
-    <p class="result__text" id="resultText"></p>
 
-    <form id="leadForm" class="bar bar--lead" novalidate>
-      <div class="field">
-        <label for="leadName">שם מלא</label>
-        <input id="leadName" type="text" autocomplete="name" placeholder="ישראל ישראלי" maxlength="80">
-        <p class="field__error" id="leadNameError" role="alert" hidden></p>
-      </div>
-      <div class="field">
-        <label for="leadPhone">טלפון נייד</label>
-        <input id="leadPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="0500000000" maxlength="10">
-        <p class="field__error" id="leadPhoneError" role="alert" hidden></p>
-      </div>
-      <div class="btn-cell">
-        <button type="submit" class="btn" id="leadBtn">
+    <div class="addr-card">
+      <span class="addr-card__pin" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span class="addr-card__body">
+        <span class="addr-card__label">הכתובת שנבדקה</span>
+        <span class="addr-card__value" id="resultAddress"></span>
+      </span>
+    </div>
+
+    <h2 id="resultTitle"></h2>
+    <p class="result__lead" id="resultLead"></p>
+
+    <div class="lead-card">
+      <form id="leadForm" class="lead-form" novalidate>
+        <div class="field has-ico" style="--d:0">
+          <label for="leadName">שם מלא</label>
+          <input id="leadName" type="text" autocomplete="name" placeholder="ישראל ישראלי" maxlength="80">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <p class="field__error" id="leadNameError" role="alert" hidden></p>
+        </div>
+        <div class="field has-ico" style="--d:1">
+          <label for="leadPhone">טלפון נייד</label>
+          <input id="leadPhone" type="tel" autocomplete="tel" inputmode="tel" placeholder="050-0000000" maxlength="12">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>
+          <p class="field__error" id="leadPhoneError" role="alert" hidden></p>
+        </div>
+        <button type="submit" class="btn" id="leadBtn" style="--d:2">
           <span class="btn__label">שלחו לי הצעה</span>
+          <svg class="send btn__label" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></svg>
           <span class="spinner" aria-hidden="true"></span>
         </button>
-      </div>
-    </form>
-    <p class="form-error" id="leadError" role="alert" hidden></p>
+        <p class="lead-note" style="--d:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>ללא התחייבות · נחזור אליכם בהקדם</p>
+      </form>
+      <p class="form-error" id="leadError" role="alert" hidden></p>
 
-    <div class="thanks" id="thanks" hidden>
-      <span class="thanks__check" aria-hidden="true"></span>
-      <p><strong>תודה, <span id="thanksName"></span>.</strong> קיבלנו את הפרטים, ונציג שלנו יחזור אליכם בהקדם עם הצעת מחיר.</p>
+      <div class="thanks" id="thanks" hidden>
+        <div class="check-badge check-badge--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><polyline pathLength="1" points="20 6 9 17 4 12"/></svg></div>
+        <h3>תודה, <span id="thanksName"></span>!</h3>
+        <p>קיבלנו את הפרטים. נציג שלנו יחזור אליכם בהקדם עם הצעת מחיר.</p>
+      </div>
     </div>
 
-    <button type="button" class="again" id="againBtn">בדיקת כתובת אחרת</button>
+    <button type="button" class="again" id="againBtn"><span class="again__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>בדיקת כתובת אחרת</button>
   </section>
 </main>
 
@@ -711,17 +871,57 @@ h1 { font-size: clamp(30px, min(8.5vw, 7vh), 72px); margin-bottom: clamp(10px, 2
 <script>
 var LEAD_URL = '/api/saveLead';
 
-function showResult(city, street, houseNum) {
+var geo = null;
+
+// coordinates -> Hebrew street address via OpenStreetMap; resolves null if nothing usable comes back
+function reverseGeocode(g) {
+  var u = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=he&lat=' + g.lat + '&lon=' + g.lng;
+  var opts = window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(6000) } : {};
+  return fetch(u, opts)
+    .then(function(r) { return r.json(); })
+    .then(function(j) {
+      var a = j.address || {};
+      var city = a.city || a.town || a.village || a.municipality || '';
+      var street = a.road || a.pedestrian || '';
+      if (!city && !street) return null;
+      // OSM uses maqaf / en-dash ("תל־אביב–יפו"); normalize to the common form ("תל אביב - יפו")
+      var tidy = function(s) { return s.replace(/־/g, ' ').replace(/\s*–\s*/g, ' - ').trim(); };
+      return { city: tidy(city), street: tidy(street), num: a.house_number || '' };
+    })
+    .catch(function() { return null; });
+}
+
+// shrink the address font until it fits on one line; wrap only if even the smallest size is too wide
+function fitLine(el) {
+  el.style.fontSize = ''; el.style.whiteSpace = '';
+  var size = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollWidth > el.clientWidth && size > 13) {
+    size -= 0.5;
+    el.style.fontSize = size + 'px';
+  }
+  if (el.scrollWidth > el.clientWidth) el.style.whiteSpace = 'normal';
+}
+window.addEventListener('resize', function() {
+  if (!document.getElementById('result').hidden) fitLine(document.getElementById('resultAddress'));
+});
+
+// hasFiber defaults to true: the availability check is still simulated
+function showResult(addressText, hasFiber) {
+  if (hasFiber === undefined) hasFiber = true;
   document.getElementById('intro').style.display = 'none';
   document.getElementById('checkRow').style.display = 'none';
   document.getElementById('checkError').hidden = true;
-
-  var r = document.getElementById('result');
-  r.hidden = false;
-  document.getElementById('resultBadge').textContent = 'זמין';
-  document.getElementById('resultAddress').textContent = street + ' ' + houseNum + ', ' + city;
-  document.getElementById('resultTitle').textContent = 'יש סיבים אופטיים בכתובת שלכם!';
-  document.getElementById('resultText').textContent = 'ניתן לחבר אתכם לאינטרנט סיבים מהיר. השאירו פרטים ונחזור אליכם עם הצעת מחיר.';
+  // the result section is display:none between checks, so the status animation replays each time
+  document.getElementById('fiberStatus').classList.toggle('is-none', !hasFiber);
+  document.getElementById('fsLabel').textContent = hasFiber ? 'יש סיבים אופטיים בכתובת שלכם' : 'בכתובת הזו עדיין אין סיבים';
+  document.getElementById('resultTitle').innerHTML = hasFiber ? 'הסיב כבר <em>מחכה לכם!</em>' : 'נעדכן אתכם <em>כשהסיב יגיע</em>';
+  document.getElementById('resultLead').innerHTML = hasFiber
+    ? 'השאירו פרטים, ונציג יחזור אליכם עם הצעה לאינטרנט סיבים <b>במחיר הכי משתלם</b>, בלי התחייבות.'
+    : 'השאירו פרטים, ונחזור אליכם עם <b>החבילה הכי משתלמת</b> שזמינה בכתובת שלכם כבר היום.';
+  document.getElementById('result').hidden = false;
+  var addr = document.getElementById('resultAddress');
+  addr.textContent = addressText;
+  fitLine(addr);
   document.getElementById('leadForm').hidden = false;
   document.getElementById('thanks').hidden = true;
 }
@@ -752,7 +952,8 @@ document.getElementById('checkForm').addEventListener('submit', function(e) {
   setTimeout(function() {
     btn.classList.remove('is-loading');
     btn.disabled = false;
-    showResult(city, street, houseNum);
+    geo = null;
+    showResult(street + ' ' + houseNum + ', ' + city);
   }, 1500);
 });
 
@@ -945,9 +1146,16 @@ document.getElementById('locateBtn').addEventListener('click', function() {
   }
 
   navigator.geolocation.getCurrentPosition(
-    function() {
-      overlay.hidden = true;
-      showResult('תל אביב', 'כתובת לפי מיקום', '');
+    function(pos) {
+      geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      reverseGeocode(geo).then(function(a) {
+        overlay.hidden = true;
+        if (!a) { showResult('לפי המיקום שלכם'); return; }
+        document.getElementById('city').value = a.city;
+        document.getElementById('street').value = a.street;
+        document.getElementById('houseNum').value = a.num;
+        showResult([a.street + (a.num ? ' ' + a.num : ''), a.city].filter(function(s) { return s.trim(); }).join(', '));
+      });
     },
     function() {
       overlay.hidden = true;
@@ -992,7 +1200,8 @@ document.getElementById('leadForm').addEventListener('submit', function(e) {
           street: document.getElementById('street').value.trim(),
           houseNum: document.getElementById('houseNum').value.trim(),
           apartment: document.getElementById('apartment').value.trim()
-        }
+        },
+        location: geo
       }
     })
   }).catch(function() {});

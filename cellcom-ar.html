@@ -695,6 +695,16 @@ html[lang="ru"] .offer__title { font-size: clamp(30px, 4.4vw, 58px); }
   html { scroll-behavior: auto; }
 }
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','649955583775570');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=649955583775570&ev=PageView&noscript=1"/></noscript>
 </head>
 <body>
 
@@ -1031,6 +1041,7 @@ function wireForm(form, where) {
 
     var btn = form.querySelector('[type="submit"]');
     btn.classList.add('is-loading'); btn.disabled = true;
+    if (window.fbq) fbq('track', 'Lead');
     fetch(LEAD_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

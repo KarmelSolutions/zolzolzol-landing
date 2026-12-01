@@ -34,14 +34,16 @@ function proxyRequest(targetUrl, options, res) {
       res.end(body);
     });
   });
-  req.on('error', (e) => {
+  // a timeout destroys the request, which also fires 'error': answer only once
+  const fail = (message) => {
+    if (res.headersSent) return;
     res.writeHead(502, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: e.message }));
-  });
-  req.setTimeout(15000, () => {
+    res.end(JSON.stringify({ error: message }));
+  };
+  req.on('error', (e) => fail(e.message));
+  req.setTimeout(30000, () => {
+    fail('Request timeout');
     req.destroy();
-    res.writeHead(502, { 'Content-Type': 'application/json' });
-    res.end(JSON.stringify({ error: 'Request timeout' }));
   });
   return req;
 }

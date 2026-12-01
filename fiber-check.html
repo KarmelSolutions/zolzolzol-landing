@@ -989,28 +989,11 @@ fbq('init','649955583775570');fbq('track','PageView');
   <p class="checking__hint" id="checkingHint" hidden></p>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/proj4@2.11.0/dist/proj4.js" integrity="sha384-BIsA8GBrihzaRmijjpqTCihj8D5Vox3hyBFg9sJiTGAEOv6KusZ8QOCKbTFEAfhm" crossorigin="anonymous"></script>
 <script>
-var LEAD_URL = '/api/saveLead';
+var LEAD_URL = 'https://www.callup.co/main/saveLandingLeadFiber';
 
 var geo = null;
-
-// coordinates -> Hebrew street address via OpenStreetMap; resolves null if nothing usable comes back
-function reverseGeocode(g) {
-  var u = 'https://nominatim.openstreetmap.org/reverse?format=jsonv2&addressdetails=1&zoom=18&accept-language=he&lat=' + g.lat + '&lon=' + g.lng;
-  var opts = window.AbortSignal && AbortSignal.timeout ? { signal: AbortSignal.timeout(6000) } : {};
-  return fetch(u, opts)
-    .then(function(r) { return r.json(); })
-    .then(function(j) {
-      var a = j.address || {};
-      var city = a.city || a.town || a.village || a.municipality || '';
-      var street = a.road || a.pedestrian || '';
-      if (!city && !street) return null;
-      // OSM uses maqaf / en-dash ("תל־אביב–יפו"); normalize to the common form ("תל אביב - יפו")
-      var tidy = function(s) { return s.replace(/־/g, ' ').replace(/\s*–\s*/g, ' - ').trim(); };
-      return { city: tidy(city), street: tidy(street), num: a.house_number || '' };
-    })
-    .catch(function() { return null; });
-}
 
 // shrink the address font until it fits on one line; wrap only if even the smallest size is too wide
 function fitLine(el) {
@@ -1026,9 +1009,7 @@ window.addEventListener('resize', function() {
   if (!document.getElementById('result').hidden) fitLine(document.getElementById('resultAddress'));
 });
 
-// hasFiber defaults to true: the availability check is still simulated
 function showResult(addressText, hasFiber) {
-  if (hasFiber === undefined) hasFiber = true;
   document.getElementById('intro').style.display = 'none';
   document.getElementById('checkRow').style.display = 'none';
   document.getElementById('checkError').hidden = true;
@@ -1066,18 +1047,43 @@ document.getElementById('checkForm').addEventListener('submit', function(e) {
     return;
   }
   errEl.hidden = true;
+  var apartment = document.getElementById('apartment').value.trim();
   var btn = document.getElementById('checkBtn');
   btn.disabled = true;
-  var addr = street + ' ' + houseNum + ', ' + city;
+  var addr = street + ' ' + houseNum + (apartment ? ', דירה ' + apartment : '') + ', ' + city;
   checkingStart(addr, 'מאתרים את הכתובת');
-  wait(800).then(function() { return checkingFinish(); }).then(function() {
+
+  // the check needs the city and street codes: from the list, or a typed name that matches one exactly
+  function fail(msg, fieldId) {
+    checkingHide();
     btn.disabled = false;
-    geo = null;
-    showResult(addr);
+    errEl.textContent = msg;
+    errEl.hidden = false;
+    if (fieldId) {
+      document.getElementById(fieldId).closest('.field').classList.add('is-invalid');
+      document.getElementById(fieldId).focus();
+    }
+  }
+  loadCities().then(function(cities) {
+    if (!cities.length) return fail('לא הצלחנו לטעון את רשימת היישובים. רעננו את הדף ונסו שוב.');
+    var c = cityCode ? { code: cityCode } : cities.find(function(x) { return x.name === city; });
+    if (!c) return fail('בחרו יישוב מהרשימה', 'city');
+    return loadStreets(c.code).then(function(streets) {
+      var s = pickedStreet || streets.find(function(x) { return x.name === street; });
+      if (!s) return fail('בחרו רחוב מהרשימה', 'street');
+      return checkingRun(addr, checksForAddress(c.code, s.id, houseNum, apartment)).then(function(r) {
+        btn.disabled = false;
+        if (r.fiber === null) return fail('לא הצלחנו לבדוק את הכתובת כרגע. נסו שוב בעוד רגע.');
+        checkingHide();
+        geo = null;
+        lastCheck = r;
+        showResult(addr, r.fiber);
+      });
+    });
   });
 });
 
-/* ---- checking overlay: step 1 runs a real task (or a short pause), steps 2-3 follow on a timer ---- */
+/* ---- checking overlay: step 1 finds the address/location, steps 2-3 are the Bezeq and IBC checks ---- */
 function wait(ms) { return new Promise(function(r) { setTimeout(r, ms); }); }
 function checkingSteps() { return document.querySelectorAll('#checking .steps__item'); }
 function setText(id, text) { var el = document.getElementById(id); el.textContent = text || ''; el.hidden = !text; }
@@ -1090,47 +1096,138 @@ function checkingStart(addrText, firstLabel, hint) {
   steps[0].classList.add('is-active');
   document.getElementById('checking').hidden = false;
 }
-function checkingFinish(addrText) {
+function checkingHide() { document.getElementById('checking').hidden = true; }
+// step 1 done; ticks each provider's step as its answer arrives. Resolves to firstFiber's { fiber, provider }.
+function checkingRun(addrText, checks) {
   var steps = checkingSteps();
   if (addrText) setText('checkingAddr', addrText);
   setText('checkingHint', '');
   steps[0].className = 'steps__item is-done';
   steps[1].classList.add('is-active');
-  return wait(900)
-    .then(function() { steps[1].className = 'steps__item is-done'; steps[2].classList.add('is-active'); return wait(900); })
-    .then(function() { steps[2].className = 'steps__item is-done'; return wait(450); })
-    .then(function() { document.getElementById('checking').hidden = true; });
+  steps[2].classList.add('is-active');
+  ['bezeq', 'ibc'].forEach(function(p, i) {
+    checks[p].then(function() { steps[i + 1].className = 'steps__item is-done'; });
+  });
+  // keep the screen up long enough to read, even when the answer is instant
+  return Promise.all([firstFiber(checks), wait(1400)]).then(function(r) {
+    steps[1].className = steps[2].className = 'steps__item is-done';
+    return wait(450).then(function() { return r[0]; });
+  });
 }
 
-/* ---- address suggestions from data.gov.il (Israel's public settlements & streets registry) ---- */
-var GOV_API = 'https://data.gov.il/api/3/action/datastore_search';
-var CITY_RES = '5c78e9fa-c2e2-4771-93ff-7f400a12f7ba';
-var STREET_RES = 'a7296d1a-f8c9-4b70-96c2-6ebb4352f8e3';
-var POPULAR = ['תל אביב - יפו', 'ירושלים', 'חיפה', 'ראשון לציון', 'פתח תקווה', 'אשדוד', 'נתניה', 'באר שבע'];
-var citiesP = null, streetsP = null, cityCode = null, pickedCity = '';
-
-function govFetch(res, params) {
-  var u = new URL(GOV_API);
-  u.searchParams.set('resource_id', res);
-  Object.keys(params).forEach(function(k) { u.searchParams.set(k, params[k]); });
-  return fetch(u).then(function(r) { return r.json(); }).then(function(j) { return j.result.records; });
+/* ---- kma-crm API (the token is visible to anyone who opens the page) ---- */
+var KMA_API_URL = 'https://kma.karmel.plus/api/';
+var KMA_API_TOKEN = 'kma_jOyXRW8LEJWMVxDWPdGsoy0QEX0Cx0cx7X4oRvLCuO4kLS16';
+function kma(method, endpoint, body) {
+  var headers = { Authorization: 'Bearer ' + KMA_API_TOKEN, Accept: 'application/json' };
+  if (body) headers['Content-Type'] = 'application/json';
+  return fetch(KMA_API_URL + endpoint, {
+    method: method,
+    headers: headers,
+    body: body ? JSON.stringify(body) : undefined
+  }).then(function(r) {
+    return r.json().catch(function() { return {}; }).then(function(data) { return { ok: r.ok, data: data }; });
+  });
 }
+
+var POPULAR = ['תל אביב יפו', 'ירושלים', 'חיפה', 'ראשון לציון', 'פתח תקווה', 'אשדוד', 'נתניה', 'באר שבע'];
+var citiesP = null, streetsByCityP = null, streetsP = null;
+var cityCode = null, pickedCity = '', pickedStreet = null;
+var lastCheck = null; // { fiber, provider } of the check shown on screen, sent with the lead
+
 function loadCities() {
-  return citiesP || (citiesP = govFetch(CITY_RES, { limit: 2000, fields: 'סמל_ישוב,שם_ישוב' })
-    .then(function(rs) {
-      return rs.map(function(r) { return { name: String(r['שם_ישוב']).trim(), code: r['סמל_ישוב'] }; })
-        .filter(function(c) { return c.name && String(c.code) !== '0'; })
+  return citiesP || (citiesP = kma('GET', 'cities')
+    .then(function(res) {
+      if (!res.ok) throw new Error('cities');
+      return (res.data.cities || []).map(function(c) { return { name: String(c.name).trim(), code: String(c.cityId) }; })
         .sort(function(a, b) { return a.name.localeCompare(b.name, 'he'); });
     })
     .catch(function() { citiesP = null; return []; }));
 }
-function loadStreets(code) {
-  return govFetch(STREET_RES, { limit: 5000, fields: 'שם_רחוב', filters: JSON.stringify({ 'סמל_ישוב': Number(code) }) })
-    .then(function(rs) {
-      var names = rs.map(function(r) { return String(r['שם_רחוב']).trim(); }).filter(Boolean);
-      return Array.from(new Set(names)).sort(function(a, b) { return a.localeCompare(b, 'he'); });
+// /streets returns every street in the country: fetch it once and group it by city
+function streetsByCity() {
+  return streetsByCityP || (streetsByCityP = kma('GET', 'streets')
+    .then(function(res) {
+      if (!res.ok) throw new Error('streets');
+      var map = {};
+      (res.data.streets || []).forEach(function(s) {
+        (map[s.cityId] = map[s.cityId] || []).push({ name: String(s.name).trim(), id: String(s.streetId) });
+      });
+      Object.keys(map).forEach(function(k) { map[k].sort(function(a, b) { return a.name.localeCompare(b.name, 'he'); }); });
+      return map;
     })
-    .catch(function() { return []; });
+    .catch(function(e) { streetsByCityP = null; throw e; }));
+}
+function loadStreets(code) {
+  return streetsByCity().then(function(map) { return map[code] || []; }).catch(function() { return []; });
+}
+
+/* ---- fiber check: Bezeq and IBC in parallel ---- */
+var FIBER_TECH = ['GPON', 'XGSPON', 'AE'];
+// target: { address } or { coordinates: { itmX, itmY } }; resolves true / false / null (check failed), never rejects
+function checkProvider(provider, target) {
+  return kma('POST', 'check', Object.assign({ provider: provider }, target))
+    .then(function(res) {
+      if (res.ok && res.data.result) {
+        if (provider === 'bezeq') return !!res.data.gpon;
+        var tech = String(res.data.technology || '').toUpperCase().trim();
+        return FIBER_TECH.indexOf(tech) >= 0 || tech.indexOf('PON') >= 0;
+      }
+      // IBC answers "no address here" when it has no network at the point: that means no fiber
+      return provider === 'ibc' && res.data.addressNotFound ? false : null;
+    })
+    .catch(function() { return null; });
+}
+function checksForAddress(cityId, streetId, houseNumber, apartment) {
+  var address = { cityId: cityId, streetId: streetId, houseNumber: houseNumber };
+  return {
+    bezeq: checkProvider('bezeq', { address: address }),
+    // IBC requires an apartment; "0" stands for a private house
+    ibc: checkProvider('ibc', { address: Object.assign({}, address, { apartment: apartment || '0' }) })
+  };
+}
+function checksForCoordinates(coordinates) {
+  return {
+    bezeq: checkProvider('bezeq', { coordinates: coordinates }),
+    ibc: checkProvider('ibc', { coordinates: coordinates })
+  };
+}
+// Fiber as soon as one provider says true. Otherwise no fiber, even when one of the checks failed.
+// fiber null = both checks failed: the page shows an error.
+function firstFiber(checks) {
+  var results = {};
+  return new Promise(function(resolve) {
+    ['bezeq', 'ibc'].forEach(function(p) {
+      checks[p].then(function(has) {
+        results[p] = has;
+        if (has === true) return resolve({ fiber: true, provider: p });
+        if (!('bezeq' in results && 'ibc' in results)) return;
+        resolve({ fiber: results.bezeq === null && results.ibc === null ? null : false, provider: null });
+      });
+    });
+  });
+}
+
+/* ---- "my location": browser position -> ITM (EPSG:2039), which kma-crm expects in whole meters ---- */
+var MAX_ACCURACY_METERS = 500; // a wider fix (IP-based / approximate) cannot identify a building
+function toItm(lat, lng) {
+  proj4.defs('EPSG:2039', '+proj=tmerc +lat_0=31.73439361111111 +lon_0=35.20451694444445 +k=1.0000067 +x_0=219529.584 +y_0=626907.39 +ellps=GRS80 +towgs84=-48,55,52,0,0,0,0 +units=m +no_defs');
+  var xy = proj4('EPSG:4326', 'EPSG:2039', [lng, lat]);
+  return { itmX: Math.round(xy[0]), itmY: Math.round(xy[1]) };
+}
+// address at the coordinates from Bezeq, for display only (the check runs on the coordinates); null if not found
+function coordinatesAddress(coordinates) {
+  return kma('POST', 'coordinates-to-address', { provider: 'bezeq', coordinates: coordinates })
+    .then(function(res) { return res.ok && res.data.result ? res.data.address : null; })
+    .catch(function() { return null; })
+    .then(function(a) {
+      if (!a) return null;
+      return {
+        city: String(a.cityName || '').trim(),
+        street: String(a.streetName || '').trim(),
+        num: (String(a.houseNumber || '') + String(a.letter || '')).trim()
+      };
+    });
 }
 // names that start with the query first, then names that contain it
 function rank(list, q, nameOf) {
@@ -1246,7 +1343,7 @@ setupCombo(document.getElementById('city'), {
     return withLoading(p, citiesReady, 'טוענים את רשימת היישובים…');
   },
   onPick: function(it) {
-    cityCode = it.code; pickedCity = it.label;
+    cityCode = it.code; pickedCity = it.label; pickedStreet = null;
     streetsReady = false;
     streetsP = loadStreets(it.code);
     document.getElementById('street').value = '';
@@ -1254,7 +1351,10 @@ setupCombo(document.getElementById('city'), {
   }
 });
 document.getElementById('city').addEventListener('input', function() {
-  if (this.value.trim() !== pickedCity) { cityCode = null; streetsP = null; }
+  if (this.value.trim() !== pickedCity) { cityCode = null; streetsP = null; pickedStreet = null; }
+});
+document.getElementById('street').addEventListener('input', function() {
+  if (pickedStreet && this.value.trim() !== pickedStreet.name) pickedStreet = null;
 });
 
 setupCombo(document.getElementById('street'), {
@@ -1264,14 +1364,15 @@ setupCombo(document.getElementById('street'), {
     var p = streetsP.then(function(streets) {
       streetsReady = true;
       if (!streets.length) return { items: [] };
-      var picked = q.trim() ? rank(streets, q, function(s) { return s; }) : streets.slice(0, 8);
-      return { items: picked.map(function(s) { return { label: s }; }), empty: 'לא נמצא רחוב בשם הזה' };
+      var picked = q.trim() ? rank(streets, q, function(s) { return s.name; }) : streets.slice(0, 8);
+      return { items: picked.map(function(s) { return { label: s.name, street: s }; }), empty: 'לא נמצא רחוב בשם הזה' };
     });
     return withLoading(p, streetsReady, 'טוענים רחובות…');
   },
-  onPick: function() { document.getElementById('houseNum').focus(); }
+  onPick: function(it) { pickedStreet = it.street; document.getElementById('houseNum').focus(); }
 });
-loadCities();
+// warm the street list (one 2 MB download) while the user picks a city
+loadCities().then(function() { streetsByCity().catch(function() {}); });
 
 document.querySelectorAll('.field input').forEach(function(inp) {
   inp.addEventListener('input', function() { inp.closest('.field').classList.remove('is-invalid'); });
@@ -1287,10 +1388,21 @@ document.getElementById('locateBtn').addEventListener('click', function() {
   }
   checkingStart('', 'מאתרים את המיקום שלכם', 'אשרו גישה למיקום אם הדפדפן מבקש');
 
+  function fail(msg) {
+    checkingHide();
+    errEl.textContent = msg;
+    errEl.hidden = false;
+  }
   navigator.geolocation.getCurrentPosition(
     function(pos) {
+      if (pos.coords.accuracy > MAX_ACCURACY_METERS) {
+        return fail('המיקום שהתקבל אינו מדויק מספיק. הפעילו מיקום מדויק, או הזינו כתובת ידנית.');
+      }
+      if (!window.proj4) return fail('לא הצלחנו לבדוק לפי מיקום כרגע. נסו להזין כתובת ידנית.');
       geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
-      reverseGeocode(geo).then(function(a) {
+      var coordinates = toItm(geo.lat, geo.lng);
+      var checks = checksForCoordinates(coordinates);
+      coordinatesAddress(coordinates).then(function(a) {
         var text = 'לפי המיקום שלכם';
         if (a) {
           document.getElementById('city').value = a.city;
@@ -1298,15 +1410,18 @@ document.getElementById('locateBtn').addEventListener('click', function() {
           document.getElementById('houseNum').value = a.num;
           text = [a.street + (a.num ? ' ' + a.num : ''), a.city].filter(function(s) { return s.trim(); }).join(', ');
         }
-        return checkingFinish(text).then(function() { showResult(text); });
+        return checkingRun(text, checks).then(function(r) {
+          if (r.fiber === null) return fail('לא הצלחנו לבדוק את המיקום כרגע. נסו שוב או הזינו כתובת ידנית.');
+          checkingHide();
+          lastCheck = r;
+          showResult(text, r.fiber);
+        });
       });
     },
     function() {
-      document.getElementById('checking').hidden = true;
-      errEl.textContent = 'לא הצלחנו לאתר את המיקום. נסו להזין כתובת ידנית.';
-      errEl.hidden = false;
+      fail('לא הצלחנו לאתר את המיקום. נסו להזין כתובת ידנית.');
     },
-    { timeout: 10000 }
+    { timeout: 10000, enableHighAccuracy: true }
   );
 });
 
@@ -1342,22 +1457,10 @@ document.getElementById('leadForm').addEventListener('submit', function(e) {
   if (window.fbq) fbq('track', 'Lead');
   fetch(LEAD_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      name: name,
-      phone: phone,
-      tracking: {
-        source: 'fiber-check',
-        service: 'fiber',
-        address: {
-          city: document.getElementById('city').value.trim(),
-          street: document.getElementById('street').value.trim(),
-          houseNum: document.getElementById('houseNum').value.trim(),
-          apartment: document.getElementById('apartment').value.trim()
-        },
-        location: geo,
-        termsAccepted: true
-      }
+    body: new URLSearchParams({
+      phone_number: phone,
+      fullname: name,
+      source: 'zolzol-fiber-check'
     })
   }).catch(function() {});
 
@@ -1385,6 +1488,7 @@ document.getElementById('leadConsent').addEventListener('change', function() {
 });
 
 document.getElementById('againBtn').addEventListener('click', function() {
+  cityCode = null; pickedCity = ''; pickedStreet = null; streetsP = null; lastCheck = null;
   document.getElementById('leadConsent').checked = false;
   document.getElementById('consentDetails').hidden = true;
   document.getElementById('consentWrap').classList.remove('is-invalid');

@@ -944,7 +944,7 @@ fbq('init','649955583775570');fbq('track','PageView');
 </template>
 
 <script>
-var LEAD_URL = '/api/saveLead';
+var LEAD_URL = 'https://www.callup.co/main/saveLandingLeadFiber';
 
 // benefit cards: feed the cursor position to the spotlight
 document.querySelectorAll('.perk').forEach(function(card) {
@@ -1044,18 +1044,10 @@ function wireForm(form, where) {
     if (window.fbq) fbq('track', 'Lead');
     fetch(LEAD_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        name: name,
-        phone: phone,
-        tracking: {
-          source: 'cellcom-zolzol',
-          lang: document.documentElement.lang,
-          service: 'fiber',
-          form: where,
-          plan: form.plan.value,
-          termsAccepted: true
-        }
+      body: new URLSearchParams({
+        phone_number: phone,
+        fullname: name,
+        source: 'zolzol-cellcom-ru'
       })
     }).catch(function() {});
 

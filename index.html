@@ -2755,6 +2755,15 @@ function submitLead() {
     })
   }).catch(() => {});
 
+  fetch('https://www.callup.co/main/saveLandingLeadFiber', {
+    method: 'POST',
+    body: new URLSearchParams({
+      phone_number: phone,
+      fullname: name,
+      source: 'zolzolzol-landing-hebrew'
+    })
+  }).catch(() => {});
+
   goToStep(4);
 
   const perPackage = 40;

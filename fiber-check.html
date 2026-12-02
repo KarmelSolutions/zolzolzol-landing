@@ -779,6 +779,101 @@ h1 { font-size: clamp(30px, min(8.5vw, 7vh), 72px); margin-bottom: clamp(10px, 2
   .lead-form .btn { min-height: 44px; }
   .again { margin-top: 8px; }
 }
+
+/* ---- check by a Waze / Google Maps link, or by X / Y coordinates ----
+   The opener: desktop, a third "או" in the row and then just the logos and the text;
+   phones, a light button under the location one. */
+.locate > .maplink-open {
+  flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 0; padding: 0 6px; border: 0; border-radius: 10px; background: none;
+  color: #161616; font: inherit; font-size: 16px; font-weight: 700; white-space: nowrap; cursor: pointer;
+}
+.maplink-open:hover > span:last-child { color: var(--pink); text-decoration: underline; text-underline-offset: 4px; }
+.maplink-open:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.maplink-open__logos { display: inline-flex; align-items: center; gap: 8px; }
+.maplink-open__logos img { display: block; width: auto; height: 24px; }
+/* Phones: a compact text link centered under the location button, so the page still fits in the first screen */
+@media (max-width: 800px) {
+  .locate__or--link { display: none; }
+  .locate > .maplink-open {
+    align-self: center; min-height: 30px; margin-top: -10px; padding: 0 10px; font-size: 15px;
+  }
+  .maplink-open > span:last-child { text-decoration: underline; text-decoration-color: rgba(238,17,122,.45); text-underline-offset: 4px; }
+  /* each logo on its own circle, the second overlapping the first */
+  .maplink-open__logos { gap: 0; }
+  .maplink-open__logos img { box-sizing: border-box; width: 26px; height: 26px; padding: 4px; border-radius: 50%; background: #fff; border: 1px solid #ececf1; object-fit: contain; }
+  .maplink-open__logos img + img { margin-inline-start: -8px; }
+}
+/* shorter phones: a little smaller, and it takes part of the page's bottom padding */
+@media (max-width: 800px) and (max-height: 760px) { .locate > .maplink-open { min-height: 26px; margin-top: -12px; margin-bottom: -10px; } }
+@media (max-width: 800px) and (max-height: 620px) { .locate > .maplink-open { margin-top: -6px; } }
+
+/* The dialog: a centered modal, a bottom drawer on phones */
+body.modal-open { overflow: hidden; }
+.linkbox { position: fixed; inset: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 16px; }
+.linkbox[hidden] { display: none; }
+.linkbox__backdrop { position: absolute; inset: 0; background: rgba(22,10,18,.5); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); animation: fade-in .2s ease-out; }
+.linkbox__panel {
+  position: relative; width: min(480px, 100%); display: flex; flex-direction: column;
+  max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+  background: #fff; color: var(--ink); border-radius: 22px; padding: 20px 22px 22px;
+  box-shadow: 0 24px 60px rgba(238,17,122,.18);
+  animation: pop-in .22s cubic-bezier(.2,.8,.2,1);
+}
+.linkbox__panel:focus { outline: none; }
+.linkbox__handle { display: none; flex: none; width: 42px; height: 5px; border-radius: 3px; background: #e6e6ec; margin: 2px auto 10px; }
+.linkbox__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.linkbox__head h3 { margin: 0; font-size: 19px; font-weight: 800; color: #161616; }
+.linkbox__close { width: 36px; height: 36px; border: 0; border-radius: 50%; background: #fff1f7; color: #161616; font-size: 15px; cursor: pointer; }
+.linkbox__close:hover { background: #ffe0ef; }
+.linkbox__view { display: flex; flex-direction: column; animation: view-in .28s cubic-bezier(.2,.8,.2,1); }
+.linkbox__view[hidden] { display: none; }
+.linkbox__art { display: block; width: 100%; height: auto; margin-bottom: 16px; direction: ltr; }
+.linkbox__art-bg { fill: #fff1f7; }
+.linkbox__art-dot { fill: #ffc2dd; }
+.linkbox__art-line { fill: none; stroke: #f58cbc; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 6; }
+.linkbox__art-badge { fill: var(--pink); stroke: #fff; stroke-width: 4; }
+.linkbox__art-pin { fill: var(--pink); }
+.linkbox__hint { margin: 0 0 14px; color: var(--ink-soft); font-size: 14.5px; line-height: 1.5; }
+.linkbox__form { display: flex; flex-direction: column; gap: 12px; }
+.linkbox__input {
+  min-height: 52px; padding: 0 14px; border: 1.5px solid #ececf1; border-radius: 14px; outline: 0;
+  font: inherit; font-size: 16px; color: #161616; background: #f7f7f9;
+  direction: ltr; text-align: start; transition: border-color .2s, background .2s, box-shadow .25s;
+}
+/* the placeholder is Hebrew; only a typed link or number is left-to-right */
+.linkbox__input:placeholder-shown { direction: inherit; }
+.linkbox__input::placeholder { color: #b4b4bd; }
+.linkbox__input:focus { border-color: var(--pink); background: #fff; box-shadow: 0 0 0 4px rgba(238,17,122,.1); }
+.linkbox__input.is-invalid { border-color: #dc2f3c; background: #fff6f7; }
+.linkbox__form .btn { width: 100%; min-height: 52px; }
+.linkbox__error { margin: -4px 2px 0; color: #dc2f3c; font-size: 14px; font-weight: 500; line-height: 1.45; }
+.linkbox__switch {
+  align-self: center; margin-top: 12px; padding: 6px 10px; border: 0; border-radius: 8px; background: none;
+  color: var(--pink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; transition: background .15s;
+}
+@media (hover: hover) { .linkbox__switch:hover { background: #fff1f7; } }
+.linkbox__switch:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.linkbox__xy { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.linkbox__xyfield { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.linkbox__xyfield span { font-size: 13px; font-weight: 800; color: #6e6e78; }
+.linkbox__xyfield .linkbox__input { width: 100%; min-width: 0; box-sizing: border-box; text-align: right; }
+@keyframes pop-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
+@keyframes slide-up { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes view-in { from { opacity: 0; transform: translateY(10px); } }
+@media (max-width: 640px) {
+  .linkbox { align-items: flex-end; padding: 0; }
+  .linkbox__panel {
+    width: 100%; border-radius: 22px 22px 0 0; padding: 8px 16px calc(20px + env(safe-area-inset-bottom));
+    animation: slide-up .28s cubic-bezier(.2,.8,.2,1);
+  }
+  .linkbox__handle { display: block; }
+  .linkbox__head h3 { font-size: 21px; }
+  .linkbox__hint { font-size: 15.5px; margin-bottom: 18px; }
+  .linkbox__input { min-height: 56px; font-size: 16.5px; }
+  .linkbox__form .btn { min-height: 56px; }
+}
+@media (prefers-reduced-motion: reduce) { .linkbox__backdrop, .linkbox__panel, .linkbox__view { animation: none; } }
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -890,6 +985,13 @@ fbq('init','649955583775570');fbq('track','PageView');
         <span class="spinner" aria-hidden="true"></span>
         <span id="locateLabel">בדיקה לפי המיקום שלי</span>
       </button>
+      <!-- A third way: a Waze / Google Maps link, or X / Y coordinates. Opens the dialog (#linkbox).
+           Desktop: a third "או" with the logos and text; phones: a button under the location one. -->
+      <span class="locate__or locate__or--link">או</span>
+      <button type="button" class="maplink-open" id="maplinkOpen" aria-haspopup="dialog" aria-controls="linkbox">
+        <span class="maplink-open__logos" aria-hidden="true"><img src="logos/google-maps.svg" alt=""><img src="logos/waze.png" alt=""></span>
+        <span>קישור או קואורדינטות</span>
+      </button>
     </div>
   </div>
   <p class="form-error" id="checkError" role="alert" hidden></p>
@@ -987,6 +1089,88 @@ fbq('init','649955583775570');fbq('track','PageView');
     <li class="steps__item"><span class="steps__mark" aria-hidden="true"></span><span class="steps__label">בודקים מול תשתית IBC</span></li>
   </ol>
   <p class="checking__hint" id="checkingHint" hidden></p>
+</div>
+
+<!-- Check by a map link or by coordinates: a bottom drawer on phones, a modal on wider screens.
+     It opens on the link; "הזנת קואורדינטות ידנית" switches to the coordinates view. -->
+<div class="linkbox" id="linkbox" hidden>
+  <div class="linkbox__backdrop"></div>
+  <div class="linkbox__panel" role="dialog" aria-modal="true" aria-labelledby="linkboxTitle" tabindex="-1">
+    <div class="linkbox__handle" aria-hidden="true"></div>
+    <div class="linkbox__head">
+      <h3 id="linkboxTitle">קישור או קואורדינטות</h3>
+      <button type="button" class="linkbox__close" id="linkboxClose" aria-label="סגירה">✕</button>
+    </div>
+    <!-- View 1: a Waze / Google Maps link. Pasting one starts the check. -->
+    <div class="linkbox__view" id="linkboxLinkView">
+      <svg class="linkbox__art" viewBox="0 0 320 128" role="img" aria-label="Waze, Google Maps">
+        <defs>
+          <filter id="linkboxTileShadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#ee117a" flood-opacity=".14"/>
+          </filter>
+        </defs>
+        <rect class="linkbox__art-bg" width="320" height="128" rx="22"/>
+        <circle class="linkbox__art-dot" cx="26" cy="24" r="3"/>
+        <circle class="linkbox__art-dot" cx="296" cy="106" r="4"/>
+        <circle class="linkbox__art-dot" cx="160" cy="16" r="2.5"/>
+        <path class="linkbox__art-line" d="M112 58 C126 44 132 52 140 60"/>
+        <path class="linkbox__art-line" d="M208 58 C194 44 188 52 180 60"/>
+        <g transform="rotate(-7 72 64)" filter="url(#linkboxTileShadow)">
+          <rect x="34" y="26" width="76" height="76" rx="20" fill="#fff"/>
+          <image href="logos/waze.png" x="48" y="40" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+        </g>
+        <g transform="rotate(7 248 64)" filter="url(#linkboxTileShadow)">
+          <rect x="210" y="26" width="76" height="76" rx="20" fill="#fff"/>
+          <image href="logos/google-maps.svg" x="224" y="40" width="48" height="48" preserveAspectRatio="xMidYMid meet"/>
+        </g>
+        <circle class="linkbox__art-badge" cx="160" cy="68" r="23"/>
+        <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" transform="translate(148 56)">
+          <path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/>
+          <path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>
+        </g>
+      </svg>
+      <p class="linkbox__hint" id="linkboxHint">שתפו את המקום מ-Waze או מ-Google Maps, העתיקו את הקישור והדביקו אותו כאן.</p>
+      <form id="maplinkForm" class="linkbox__form" autocomplete="off" novalidate>
+        <input id="maplinkInput" class="linkbox__input" type="text" inputmode="url" enterkeyhint="go" maxlength="2000" placeholder="הזינו את הקישור" aria-labelledby="linkboxHint" aria-describedby="maplinkError">
+        <p class="linkbox__error" id="maplinkError" role="alert" hidden></p>
+        <button type="submit" class="btn" id="maplinkBtn">
+          <span class="btn__label">בדקו זמינות</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+      <button type="button" class="linkbox__switch" id="linkboxToXy">הזנת קואורדינטות ידנית</button>
+    </div>
+    <!-- View 2: GPS coordinates (latitude / longitude) typed by hand; the page converts them to ITM. -->
+    <div class="linkbox__view" id="linkboxXyView" hidden>
+      <svg class="linkbox__art" viewBox="0 0 320 128" aria-hidden="true">
+        <defs>
+          <filter id="linkboxXyShadow" x="-30%" y="-30%" width="160%" height="170%">
+            <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#ee117a" flood-opacity=".14"/>
+          </filter>
+        </defs>
+        <rect class="linkbox__art-bg" width="320" height="128" rx="22"/>
+        <rect x="122" y="26" width="76" height="76" rx="20" fill="#fff" filter="url(#linkboxXyShadow)"/>
+        <path class="linkbox__art-pin" d="M160 42a14 14 0 0 0-14 14c0 10.5 14 24 14 24s14-13.5 14-24a14 14 0 0 0-14-14z"/>
+        <circle cx="160" cy="56" r="5.5" fill="#fff"/>
+      </svg>
+      <p class="linkbox__hint" id="xyHint">הזינו את הקואורדינטות של המקום: X הוא קו האורך ו-Y הוא קו הרוחב.</p>
+      <form id="xyForm" class="linkbox__form" autocomplete="off" novalidate aria-describedby="xyHint">
+        <div class="linkbox__xy">
+          <label class="linkbox__xyfield">
+            <span>X</span>
+            <input id="xyX" class="linkbox__input" type="text" inputmode="decimal" maxlength="12" dir="ltr" placeholder="34.7922" aria-describedby="xyError">
+          </label>
+          <label class="linkbox__xyfield">
+            <span>Y</span>
+            <input id="xyY" class="linkbox__input" type="text" inputmode="decimal" maxlength="12" dir="ltr" placeholder="32.0745" aria-describedby="xyError">
+          </label>
+        </div>
+        <p class="linkbox__error" id="xyError" role="alert" hidden></p>
+        <button type="submit" class="btn" id="xyBtn"><span class="btn__label">בדקו זמינות</span></button>
+      </form>
+      <button type="button" class="linkbox__switch" id="linkboxToLink">חזרה לקישור מפה</button>
+    </div>
+  </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/proj4@2.11.0/dist/proj4.js" integrity="sha384-BIsA8GBrihzaRmijjpqTCihj8D5Vox3hyBFg9sJiTGAEOv6KusZ8QOCKbTFEAfhm" crossorigin="anonymous"></script>
@@ -1126,7 +1310,7 @@ function kma(method, endpoint, body) {
     headers: headers,
     body: body ? JSON.stringify(body) : undefined
   }).then(function(r) {
-    return r.json().catch(function() { return {}; }).then(function(data) { return { ok: r.ok, data: data }; });
+    return r.json().catch(function() { return {}; }).then(function(data) { return { ok: r.ok, status: r.status, data: data }; });
   });
 }
 
@@ -1164,18 +1348,20 @@ function loadStreets(code) {
 
 /* ---- fiber check: Bezeq and IBC in parallel ---- */
 var FIBER_TECH = ['GPON', 'XGSPON', 'AE'];
+// one provider's answer to /check, /wgs-check or /link-check -> true / false / null (check failed)
+function fiberOf(provider, res) {
+  if (res.ok && res.data.result) {
+    if (provider === 'bezeq') return !!res.data.gpon;
+    var tech = String(res.data.technology || '').toUpperCase().trim();
+    return FIBER_TECH.indexOf(tech) >= 0 || tech.indexOf('PON') >= 0;
+  }
+  // IBC answers "no address here" when it has no network at the point: that means no fiber
+  return provider === 'ibc' && res.data.addressNotFound ? false : null;
+}
 // target: { address } or { coordinates: { itmX, itmY } }; resolves true / false / null (check failed), never rejects
 function checkProvider(provider, target) {
   return kma('POST', 'check', Object.assign({ provider: provider }, target))
-    .then(function(res) {
-      if (res.ok && res.data.result) {
-        if (provider === 'bezeq') return !!res.data.gpon;
-        var tech = String(res.data.technology || '').toUpperCase().trim();
-        return FIBER_TECH.indexOf(tech) >= 0 || tech.indexOf('PON') >= 0;
-      }
-      // IBC answers "no address here" when it has no network at the point: that means no fiber
-      return provider === 'ibc' && res.data.addressNotFound ? false : null;
-    })
+    .then(function(res) { return fiberOf(provider, res); })
     .catch(function() { return null; });
 }
 function checksForAddress(cityId, streetId, houseNumber, apartment) {
@@ -1401,28 +1587,184 @@ document.getElementById('locateBtn').addEventListener('click', function() {
       if (!window.proj4) return fail('לא הצלחנו לבדוק לפי מיקום כרגע. נסו להזין כתובת ידנית.');
       geo = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       var coordinates = toItm(geo.lat, geo.lng);
-      var checks = checksForCoordinates(coordinates);
-      coordinatesAddress(coordinates).then(function(a) {
-        var text = 'לפי המיקום שלכם';
-        if (a) {
-          document.getElementById('city').value = a.city;
-          document.getElementById('street').value = a.street;
-          document.getElementById('houseNum').value = a.num;
-          text = [a.street + (a.num ? ' ' + a.num : ''), a.city].filter(function(s) { return s.trim(); }).join(', ');
-        }
-        return checkingRun(text, checks).then(function(r) {
-          if (r.fiber === null) return fail('לא הצלחנו לבדוק את המיקום כרגע. נסו שוב או הזינו כתובת ידנית.');
-          checkingHide();
-          lastCheck = r;
-          showResult(text, r.fiber);
-        });
-      });
+      finishCoordinatesCheck(coordinates, checksForCoordinates(coordinates), 'לפי המיקום שלכם');
     },
     function() {
       fail('לא הצלחנו לאתר את המיקום. נסו להזין כתובת ידנית.');
     },
     { timeout: 10000, enableHighAccuracy: true }
   );
+});
+
+// The last part of every check by a point (my location, a map link, typed coordinates), with the checking screen open:
+// shows the address Bezeq finds at the point (filled into the form too), then the result.
+// coordinates: { itmX, itmY }; checks: their Bezeq / IBC checks; placeText: shown when no address is found.
+function finishCoordinatesCheck(coordinates, checks, placeText) {
+  return coordinatesAddress(coordinates).then(function(a) {
+    var text = placeText;
+    if (a) {
+      document.getElementById('city').value = a.city;
+      document.getElementById('street').value = a.street;
+      document.getElementById('houseNum').value = a.num;
+      text = [a.street + (a.num ? ' ' + a.num : ''), a.city].filter(function(s) { return s.trim(); }).join(', ');
+    }
+    return checkingRun(text, checks).then(function(r) {
+      checkingHide();
+      if (r.fiber === null) {
+        var errEl = document.getElementById('checkError');
+        errEl.textContent = 'לא הצלחנו לבדוק את המיקום כרגע. נסו שוב או הזינו כתובת ידנית.';
+        errEl.hidden = false;
+        return;
+      }
+      lastCheck = r;
+      showResult(text, r.fiber);
+    });
+  });
+}
+
+/* ---- check by a Waze / Google Maps link, or by typed coordinates: the dialog ---- */
+var linkbox = document.getElementById('linkbox');
+var linkboxPanel = linkbox.querySelector('.linkbox__panel');
+var maplinkOpen = document.getElementById('maplinkOpen');
+var maplinkForm = document.getElementById('maplinkForm');
+var maplinkInput = document.getElementById('maplinkInput');
+var maplinkBtn = document.getElementById('maplinkBtn');
+var xyX = document.getElementById('xyX'), xyY = document.getElementById('xyY');
+
+function linkboxError(id, msg) { setText(id, msg); }
+function openLinkbox() {
+  document.getElementById('checkError').hidden = true;
+  linkbox.hidden = false;
+  document.body.classList.add('modal-open');
+  showLinkboxView('link'); // always opens on the link
+}
+function closeLinkbox() {
+  linkbox.hidden = true;
+  document.body.classList.remove('modal-open');
+}
+// the dialog's two views: the map link (first) and coordinates typed by hand; each starts empty
+function showLinkboxView(view) {
+  var toXy = view === 'xy';
+  document.getElementById('linkboxLinkView').hidden = toXy;
+  document.getElementById('linkboxXyView').hidden = !toXy;
+  maplinkInput.value = '';
+  [xyX, xyY].forEach(function(input) { input.value = ''; input.classList.remove('is-invalid'); });
+  linkboxError('maplinkError', '');
+  linkboxError('xyError', '');
+  // the dialog takes the focus, not a field: on phones no keyboard pops up until a field is tapped
+  linkboxPanel.focus({ preventScroll: true });
+}
+maplinkOpen.addEventListener('click', openLinkbox);
+document.getElementById('linkboxClose').addEventListener('click', function() { closeLinkbox(); maplinkOpen.focus(); });
+linkbox.querySelector('.linkbox__backdrop').addEventListener('click', function() { if (!maplinkBtn.disabled) closeLinkbox(); });
+linkbox.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape' && !maplinkBtn.disabled) { closeLinkbox(); maplinkOpen.focus(); }
+});
+document.getElementById('linkboxToXy').addEventListener('click', function() { showLinkboxView('xy'); });
+document.getElementById('linkboxToLink').addEventListener('click', function() { showLinkboxView('link'); });
+
+// The server reads the link and checks the place with each provider (/link-check); each answer also carries
+// the place's coordinates. Resolves to { coordinates, checks } as soon as one answer has the coordinates,
+// or to { error } when neither has them (a link without a location: the dialog stays open to fix it).
+function checksForLink(link) {
+  var replies = {};
+  ['bezeq', 'ibc'].forEach(function(p) {
+    replies[p] = kma('POST', 'link-check', { provider: p, link: link })
+      .catch(function() { return { ok: false, status: 0, data: {} }; });
+  });
+  var checks = {
+    bezeq: replies.bezeq.then(function(res) { return fiberOf('bezeq', res); }),
+    ibc: replies.ibc.then(function(res) { return fiberOf('ibc', res); })
+  };
+  return new Promise(function(resolve) {
+    var left = 2, error = '';
+    ['bezeq', 'ibc'].forEach(function(p) {
+      replies[p].then(function(res) {
+        var c = res.data.coordinates;
+        if (c && c.itmX && c.itmY) return resolve({ coordinates: c, checks: checks });
+        // 400: the server found no location in Israel in the link; its message says which
+        if (res.status === 400 && res.data.message) error = res.data.message;
+        if (--left === 0) resolve({ error: error || 'לא הצלחנו לקרוא את הקישור כרגע. נסו שוב או הזינו כתובת.' });
+      });
+    });
+  });
+}
+
+maplinkInput.addEventListener('input', function() { linkboxError('maplinkError', ''); });
+maplinkForm.addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (maplinkBtn.disabled) return;
+  var link = maplinkInput.value.trim();
+  if (!link) {
+    linkboxError('maplinkError', 'הדביקו קודם קישור מ-Waze או מ-Google Maps.');
+    return maplinkInput.focus();
+  }
+  linkboxError('maplinkError', '');
+  maplinkBtn.disabled = true;
+  maplinkBtn.classList.add('is-loading');
+  checksForLink(link).then(function(found) {
+    maplinkBtn.disabled = false;
+    maplinkBtn.classList.remove('is-loading');
+    if (found.error) return linkboxError('maplinkError', found.error);
+    maplinkInput.blur(); // drops the phone keyboard
+    closeLinkbox();
+    var c = found.coordinates;
+    geo = { lat: Number(c.wgsY), lng: Number(c.wgsX) };
+    checkingStart('', 'מאתרים את המיקום שבקישור');
+    finishCoordinatesCheck({ itmX: c.itmX, itmY: c.itmY }, found.checks, 'המיקום מהקישור שלכם');
+  });
+});
+// pasting a link is the whole action: the check starts right away
+maplinkInput.addEventListener('paste', function() {
+  setTimeout(function() { if (maplinkInput.value.trim()) maplinkForm.requestSubmit(); });
+});
+
+// Typed coordinates: ordinary GPS ones. Israel's latitudes and longitudes do not overlap, so the two numbers
+// can be told apart whichever field each was typed in. The box matches the one the server uses for map links.
+var LATITUDE = [29.3, 33.5], LONGITUDE = [34.2, 35.95];
+var DECIMAL = /^-?\d{1,3}(?:[.,]\d+)?$/;
+function within(value, range) { return value >= range[0] && value <= range[1]; }
+// two typed numbers -> { lat, lng }, or null when they are not a position in Israel
+function parsePosition(first, second) {
+  var texts = [first, second].map(function(t) { return String(t).trim(); });
+  if (!texts.every(function(t) { return DECIMAL.test(t); })) return null;
+  var a = Number(texts[0].replace(',', '.')), b = Number(texts[1].replace(',', '.'));
+  if (within(a, LATITUDE) && within(b, LONGITUDE)) return { lat: a, lng: b };
+  if (within(b, LATITUDE) && within(a, LONGITUDE)) return { lat: b, lng: a };
+  return null;
+}
+[xyX, xyY].forEach(function(input) {
+  input.addEventListener('input', function() {
+    xyX.classList.remove('is-invalid'); xyY.classList.remove('is-invalid');
+    linkboxError('xyError', '');
+  });
+  // a pair copied from a map ("32.0745, 34.7922", latitude first) pasted into either field fills both
+  input.addEventListener('paste', function(e) {
+    var text = (e.clipboardData && e.clipboardData.getData('text')) || '';
+    var pair = /^\s*(-?\d{1,3}\.\d+)\s*[,;\s]\s*(-?\d{1,3}\.\d+)\s*$/.exec(text);
+    if (!pair) return;
+    e.preventDefault();
+    var p = parsePosition(pair[1], pair[2]);
+    xyX.value = p ? String(p.lng) : pair[2];
+    xyY.value = p ? String(p.lat) : pair[1];
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+});
+document.getElementById('xyForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  var p = parsePosition(xyX.value, xyY.value);
+  if (!p) {
+    xyX.classList.add('is-invalid'); xyY.classList.add('is-invalid');
+    linkboxError('xyError', 'הזינו קואורדינטות תקינות בישראל, למשל X 34.7922 ו-Y 32.0745.');
+    return (xyX.value.trim() ? xyY : xyX).focus();
+  }
+  if (!window.proj4) return linkboxError('xyError', 'לא הצלחנו לבדוק לפי קואורדינטות כרגע. נסו להזין כתובת ידנית.');
+  if (document.activeElement) document.activeElement.blur(); // drops the phone keyboard
+  closeLinkbox();
+  geo = p;
+  var coordinates = toItm(p.lat, p.lng);
+  checkingStart('', 'קוראים את הקואורדינטות');
+  finishCoordinatesCheck(coordinates, checksForCoordinates(coordinates), 'הקואורדינטות שהזנתם');
 });
 
 document.getElementById('leadForm').addEventListener('submit', function(e) {

@@ -2,6 +2,7 @@
   "routes": [
     { "src": "/", "has": [{ "type": "host", "value": "zolzol-cellcom.vercel.app" }], "dest": "/cellcom.html" },
     { "src": "/", "has": [{ "type": "host", "value": "zolzol-cellcom-ar.vercel.app" }], "dest": "/cellcom-ar.html" },
-    { "src": "/", "has": [{ "type": "host", "value": "zolzol-cellcom-ru.vercel.app" }], "dest": "/cellcom-ru.html" }
+    { "src": "/", "has": [{ "type": "host", "value": "zolzol-cellcom-ru.vercel.app" }], "dest": "/cellcom-ru.html" },
+    { "src": "/", "has": [{ "type": "host", "value": "checkfiber.zolzolzol.co.il" }], "dest": "/fiber-check.html" }
   ]
 }

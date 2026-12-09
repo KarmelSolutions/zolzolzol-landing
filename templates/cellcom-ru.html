@@ -944,7 +944,7 @@ fbq('init','649955583775570');fbq('track','PageView');
 </template>
 
 <script>
-var LEAD_URL = '/api/lead'; // our backend forwards to CallUp
+var LEAD_URL = '/api/lead'; // our backend forwards to the leads system
 
 // benefit cards: feed the cursor position to the spotlight
 document.querySelectorAll('.perk').forEach(function(card) {
@@ -1047,7 +1047,8 @@ function wireForm(form, where) {
       body: new URLSearchParams({
         phone_number: phone,
         fullname: name,
-        source: 'zolzol-cellcom'
+        source: 'zolzol-cellcom',
+        lang: document.documentElement.lang
       })
     }).catch(function() {});
 

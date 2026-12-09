@@ -4,9 +4,10 @@ import fs from 'node:fs';
 import { parseTemplate } from '../lib/template.js';
 import { validateLead } from '../app/api/lead/route.js';
 
-test('validateLead accepts a real lead and strips phone formatting', () => {
-  assert.deepEqual(validateLead({ fullname: ' דנה ', phone_number: '050-123 4567', source: 'zolzol-cellcom' }),
-    { lead: { fullname: 'דנה', phone_number: '0501234567', source: 'zolzol-cellcom' } });
+test('validateLead maps a page lead to the leads system fields', () => {
+  assert.deepEqual(validateLead({ fullname: ' Анна ', phone_number: '053-111 2233', source: 'zolzol-cellcom', lang: 'ru' }),
+    { lead: { name: 'Анна', phone: '0531112233', source: 'zolzol-cellcom', interest: 'סיבים סלקום', lang: 'ru' } });
+  assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzol-fiber-check', lang: 'xx' }).lead.lang, undefined);
 });
 
 test('validateLead rejects bad input', () => {
@@ -15,12 +16,13 @@ test('validateLead rejects bad input', () => {
   assert.ok(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'evil' }).error);
 });
 
-test('every template parses with its scripts and no CallUp URL left in the browser code', () => {
+test('every template parses and sends its lead to our backend with its language', () => {
   for (const f of fs.readdirSync('templates')) {
     const t = parseTemplate(fs.readFileSync(`templates/${f}`, 'utf8'));
     assert.ok(t.title && t.css && t.markup.trim(), f);
-    assert.ok(t.scripts.length >= 2, f);
     assert.ok(!/<script/i.test(t.markup), f);
-    assert.ok(!t.scripts.some((s) => s.code.includes('callup.co')), f);
+    const js = t.scripts.map((s) => s.code).join('\n');
+    assert.ok(!js.includes('callup.co') && !js.includes('pingwin-tasks'), f);
+    assert.ok(js.includes('/api/lead') && js.includes('lang: document.documentElement.lang'), f);
   }
 });

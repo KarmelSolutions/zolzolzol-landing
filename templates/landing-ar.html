@@ -2755,12 +2755,13 @@ function submitLead() {
     })
   }).catch(() => {});
 
-  fetch('/api/lead', { // our backend forwards to CallUp
+  fetch('/api/lead', { // our backend forwards to the leads system
     method: 'POST',
     body: new URLSearchParams({
       phone_number: phone,
       fullname: name,
-      source: 'zolzolzol-landing-arabic'
+      source: 'zolzolzol-landing-arabic',
+      lang: document.documentElement.lang
     })
   }).catch(() => {});
 

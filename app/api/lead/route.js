@@ -1,16 +1,23 @@
-// Receives a lead from our pages and forwards it to CallUp from the server,
-// so the browser never talks to CallUp directly.
-const CALLUP_URL = 'https://www.callup.co/main/saveLandingLeadFiber';
-const SOURCES = new Set(['zolzolzol-landing-hebrew', 'zolzolzol-landing-arabic', 'zolzol-cellcom', 'zolzol-fiber-check']);
+// Receives a lead from our pages and forwards it from the server to the leads system
+// (pingwin-tasks). The API key lives only in the LEADS_API_KEY env var, never in the browser.
+const LEADS_URL = 'https://pingwin-tasks.vercel.app/api/leads';
+const INTEREST = {
+  'zolzolzol-landing-hebrew': 'השוואת חבילות תקשורת',
+  'zolzolzol-landing-arabic': 'השוואת חבילות תקשורת',
+  'zolzol-cellcom': 'סיבים סלקום',
+  'zolzol-fiber-check': 'סיבים',
+};
+const LANGS = new Set(['he', 'ar', 'ru']);
 
 export function validateLead(fields) {
-  const fullname = String(fields.fullname ?? '').trim();
-  const phone_number = String(fields.phone_number ?? '').replace(/[\s-]/g, '');
+  const name = String(fields.fullname ?? fields.name ?? '').trim();
+  const phone = String(fields.phone_number ?? fields.phone ?? '').replace(/[\s-]/g, '');
   const source = String(fields.source ?? '');
-  if (!fullname || fullname.length > 100) return { error: 'invalid fullname' };
-  if (!/^\+?\d{9,13}$/.test(phone_number)) return { error: 'invalid phone_number' };
-  if (!SOURCES.has(source)) return { error: 'invalid source' };
-  return { lead: { fullname, phone_number, source } };
+  const lang = String(fields.lang ?? '');
+  if (!name || name.length > 100) return { error: 'invalid name' };
+  if (!/^\+?\d{9,13}$/.test(phone)) return { error: 'invalid phone' };
+  if (!(source in INTEREST)) return { error: 'invalid source' };
+  return { lead: { name, phone, source, interest: INTEREST[source], ...(LANGS.has(lang) && { lang }) } };
 }
 
 export async function POST(req) {
@@ -27,19 +34,25 @@ export async function POST(req) {
   const { lead, error } = validateLead(fields);
   if (error) return Response.json({ error }, { status: 400 });
 
+  if (!process.env.LEADS_API_KEY) {
+    console.error('LEADS_API_KEY is not set; lead not sent', lead.source);
+    return Response.json({ error: 'leads system not configured' }, { status: 500 });
+  }
+
   try {
-    const res = await fetch(CALLUP_URL, {
+    const res = await fetch(LEADS_URL, {
       method: 'POST',
-      body: new URLSearchParams(lead),
+      headers: { 'Content-Type': 'application/json', 'x-api-key': process.env.LEADS_API_KEY },
+      body: JSON.stringify(lead),
       signal: AbortSignal.timeout(15000),
     });
     if (!res.ok) {
-      console.error('CallUp responded', res.status, await res.text().catch(() => ''));
-      return Response.json({ error: 'callup error' }, { status: 502 });
+      console.error('Leads system responded', res.status, (await res.text().catch(() => '')).slice(0, 500));
+      return Response.json({ error: 'leads system error' }, { status: 502 });
     }
     return Response.json({ ok: true });
   } catch (e) {
-    console.error('CallUp request failed', e);
-    return Response.json({ error: 'callup unreachable' }, { status: 502 });
+    console.error('Leads system request failed', e);
+    return Response.json({ error: 'leads system unreachable' }, { status: 502 });
   }
 }

@@ -25,10 +25,16 @@ export function validateLead(fields) {
   if (!/^\+?\d{9,13}$/.test(phone)) return { error: 'invalid phone' };
   if (!(source in INTEREST)) return { error: 'invalid source' };
   const plan = PLANS[String(fields.plan ?? '')];
+  const address = String(fields.address ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
+  const fiber = { yes: 'יש סיבים', no: 'אין סיבים' }[fields.fiber];
+  const notes = [
+    plan && `חבילה שנבחרה: ${plan}`,
+    address && `כתובת שנבדקה: ${address}${fiber ? ` (${fiber})` : ''}`,
+  ].filter(Boolean).join('\n');
   return { lead: {
     name, phone, source, interest: INTEREST[source],
     ...(LANGS.has(lang) && { lang }),
-    ...(plan && { notes: `חבילה שנבחרה: ${plan}` }),
+    ...(notes && { notes }),
   } };
 }
 

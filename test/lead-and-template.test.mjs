@@ -11,6 +11,8 @@ test('validateLead maps a page lead to the leads system fields', () => {
   assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzol-cellcom', plan: 'triple' }).lead.notes,
     'חבילה שנבחרה: טריפל: אינטרנט + טלוויזיה · 79 ₪');
   assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzol-cellcom', plan: 'bogus' }).lead.notes, undefined);
+  assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzol-fiber-check',
+    address: '  דיזנגוף 12,\n תל אביב ', fiber: 'no' }).lead.notes, 'כתובת שנבדקה: דיזנגוף 12, תל אביב (אין סיבים)');
 });
 
 test('validateLead rejects bad input', () => {

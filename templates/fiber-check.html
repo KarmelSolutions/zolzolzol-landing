@@ -1803,6 +1803,8 @@ document.getElementById('leadForm').addEventListener('submit', function(e) {
       phone_number: phone,
       fullname: name,
       source: 'zolzol-fiber-check',
+      address: document.getElementById('resultAddress').textContent,
+      fiber: document.getElementById('fiberStatus').classList.contains('is-none') ? 'no' : 'yes',
       lang: document.documentElement.lang
     })
   }).catch(function() {});

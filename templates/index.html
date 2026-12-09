@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>زول زول زول - وفّروا في الاتصالات</title>
+<title>זול זול זול - חסכו בתקשורת</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&family=Rubik:wght@400;500;600;700;800;900&display=swap">
 <style>
 :root {
@@ -1661,86 +1661,86 @@ fbq('init','649955583775570');fbq('track','PageView');
 <div class="page-content">
 
 <div class="logo-area">
-  <div class="logo"><img src="logo.png" alt="زول زول زول - نقارن ننتقل نوفّر"></div>
+  <div class="logo"><img src="logo.png" alt="זול זול זול - משווים עוברים חוסכים"></div>
 </div>
 
 <div class="hero-divider"></div>
 
 <div class="hero">
-  <h1>اكتشفوا كم يمكنكم <span class="accent">توفيره</span> في فاتورة الاتصالات</h1>
-  <p>املأوا التفاصيل وسنجد لكم الباقة الأكثر توفيرًا في السوق</p>
+  <h1>גלו כמה אתם יכולים <span class="accent">לחסוך</span> בחשבון התקשורת</h1>
+  <p>מלאו את הפרטים ונמצא לכם את החבילה הכי משתלמת בשוק</p>
 </div>
 
 <div class="steps-indicator" id="stepsIndicator">
   <div class="step-dot active" data-step="1">
     <div class="step-circle">1</div>
-    <span class="step-label">نقارن</span>
+    <span class="step-label">משווים</span>
   </div>
   <div class="step-line" id="line1"></div>
   <div class="step-dot" data-step="2">
     <div class="step-circle">2</div>
-    <span class="step-label">نوفّر</span>
+    <span class="step-label">חוסכים</span>
   </div>
   <div class="step-line" id="line2"></div>
   <div class="step-dot" data-step="3">
     <div class="step-circle">3</div>
-    <span class="step-label">ننتقل</span>
+    <span class="step-label">עוברים</span>
   </div>
 </div>
 
 <div class="card">
   <!-- Step 1: Service Selection -->
   <div class="step active" id="step1">
-    <h2>ما هي باقتكم الحالية؟</h2>
-    <label class="field-label">اختاروا نوع الخدمة</label>
+    <h2>מה החבילה הנוכחית שלכם?</h2>
+    <label class="field-label">בחרו סוג שירות</label>
     <div class="service-grid">
       <button class="service-card" data-value="cellular" onclick="selectService(this)">
         <div class="service-icon"><img src="icon-cellular.png" alt="סלולר"></div>
-        <span class="service-name">خلوي</span>
+        <span class="service-name">סלולר</span>
       </button>
       <button class="service-card" data-value="fiber" onclick="selectService(this)">
         <div class="service-icon"><img src="icon-fiber.png" alt="סיבים אופטיים"></div>
-        <span class="service-name">ألياف بصرية</span>
+        <span class="service-name">סיבים אופטיים</span>
       </button>
       <button class="service-card" data-value="internet" onclick="selectService(this)">
         <div class="service-icon"><img src="icon-internet.png" alt="אינטרנט"></div>
-        <span class="service-name">إنترنت</span>
+        <span class="service-name">אינטרנט</span>
       </button>
       <button class="service-card" data-value="tv" onclick="selectService(this)">
         <div class="service-icon"><img src="icon-tv.png" alt="טלוויזיה וטריפל"></div>
-        <span class="service-name">تلفزيون وتريبل</span>
+        <span class="service-name">טלוויזיה וטריפל</span>
       </button>
       <button class="service-card" data-value="electricity" onclick="selectService(this)">
         <div class="service-icon"><img src="icon-electricity.png" alt="חשמל"></div>
-        <span class="service-name">كهرباء</span>
+        <span class="service-name">חשמל</span>
       </button>
       <button class="service-card" data-value="all" onclick="selectService(this)">
         <div class="service-icon" style="display:flex;align-items:center;justify-content:center;"><img src="icon-all.png" alt="הכל" style="filter: invert(1) brightness(1.6); width: 38px; height: 38px;"></div>
-        <span class="service-name">الكل</span>
+        <span class="service-name">הכל</span>
       </button>
     </div>
     <select id="serviceType" style="display:none">
-      <option value="" disabled selected>اختاروا نوع الخدمة</option>
-      <option value="cellular">خلوي</option>
-      <option value="fiber">إنترنت ألياف</option>
-      <option value="internet">إنترنت</option>
-      <option value="tv">تلفزيون وتريبل</option>
-      <option value="electricity">كهرباء</option>
-      <option value="all">الكل</option>
+      <option value="" disabled selected>בחרו סוג שירות</option>
+      <option value="cellular">סלולר</option>
+      <option value="fiber">אינטרנט סיבים</option>
+      <option value="internet">אינטרנט</option>
+      <option value="tv">טלוויזיה וטריפל</option>
+      <option value="electricity">חשמל</option>
+      <option value="all">הכל</option>
     </select>
     <div id="serviceFields" style="display:none">
     <div class="field-group" id="providerGroup" style="display:none">
-      <label class="field-label" for="currentProvider">الشركة الحالية</label>
+      <label class="field-label" for="currentProvider">חברה נוכחית</label>
       <select id="currentProvider">
         <option value="" disabled selected>בחרו חברה</option>
       </select>
     </div>
     <div class="field-group" id="otherProviderGroup" style="display:none">
-      <label class="field-label" for="otherProvider">اسم الشركة</label>
-      <input type="text" id="otherProvider" placeholder="اكتبوا اسم الشركة">
+      <label class="field-label" for="otherProvider">שם החברה</label>
+      <input type="text" id="otherProvider" placeholder="הקלידו שם חברה">
     </div>
     <div class="field-group" id="linesGroup" style="display:none">
-      <label class="field-label" for="numLines">كم خطًا لديكم؟</label>
+      <label class="field-label" for="numLines">כמה קווים יש לכם?</label>
       <div class="lines-input-wrap">
         <button type="button" class="lines-btn" onclick="changeLinesCount(-1)">−</button>
         <input type="number" id="numLines" min="1" max="20" placeholder="1" value="1">
@@ -1751,38 +1751,38 @@ fbq('init','649955583775570');fbq('track','PageView');
       <div class="all-steps-indicator" id="allStepsIndicator">
         <div class="all-step-item active" data-all-step="1">
           <div class="all-step-dot">1</div>
-          <span class="all-step-label">خلوي</span>
+          <span class="all-step-label">סלולר</span>
         </div>
         <div class="all-step-line"></div>
         <div class="all-step-item" data-all-step="2">
           <div class="all-step-dot">2</div>
-          <span class="all-step-label">إنترنت</span>
+          <span class="all-step-label">אינטרנט</span>
         </div>
         <div class="all-step-line"></div>
         <div class="all-step-item" data-all-step="3">
           <div class="all-step-dot">3</div>
-          <span class="all-step-label">تلفزيون</span>
+          <span class="all-step-label">טלוויזיה</span>
         </div>
         <div class="all-step-line"></div>
         <div class="all-step-item" data-all-step="4">
           <div class="all-step-dot">4</div>
-          <span class="all-step-label">كهرباء</span>
+          <span class="all-step-label">חשמל</span>
         </div>
       </div>
 
       <div class="savings-display" id="allSavingsDisplay" style="display:none">
-        <div class="savings-display-label">التوفير المقدّر لكم</div>
+        <div class="savings-display-label">החיסכון המשוער שלכם</div>
         <div class="savings-display-amount" id="allSavingsAmount">0 ₪<small> / חודש</small></div>
         <div class="savings-display-year" id="allSavingsYear"></div>
       </div>
 
       <div class="all-step-panel active" data-all-panel="1">
         <div class="field-group">
-          <label class="field-label">خلوي - الشركة الحالية</label>
+          <label class="field-label">סלולר - חברה נוכחית</label>
           <select class="all-provider-select" data-cat="cellular"><option value="" disabled selected>בחרו חברה</option></select>
         </div>
         <div class="field-group">
-          <label class="field-label">كم خطًا؟</label>
+          <label class="field-label">כמה קווים?</label>
           <div class="lines-input-wrap">
             <button type="button" class="lines-btn" onclick="changeLinesCountAll(-1)">−</button>
             <input type="number" id="allNumLines" min="1" max="20" placeholder="1" value="1">
@@ -1790,89 +1790,89 @@ fbq('init','649955583775570');fbq('track','PageView');
           </div>
         </div>
         <div class="field-group">
-          <label class="field-label">كم تدفعون لكل خط؟</label>
+          <label class="field-label">כמה משלמים לכל קו?</label>
           <div class="price-input-wrap">
-            <input type="number" class="all-price-input" data-cat="cellular" placeholder="مثلاً: 40" min="1" oninput="updateAllSavings(); updateAllTotalLinesCalc()">
+            <input type="number" class="all-price-input" data-cat="cellular" placeholder="לדוגמא: 40" min="1" oninput="updateAllSavings(); updateAllTotalLinesCalc()">
             <span class="currency">₪</span>
           </div>
         </div>
         <div class="total-lines-calc" id="allTotalLinesCalc" style="display:none">
-          <span>المجموع لكل الخطوط:</span> <strong id="allTotalLinesAmount">0 ₪</strong> <span>شهريًا</span>
+          <span>סה״כ לכל הקווים:</span> <strong id="allTotalLinesAmount">0 ₪</strong> <span>לחודש</span>
         </div>
         <div class="all-step-nav">
-          <button class="btn btn-primary" onclick="nextAllStep()">← التالي: إنترنت</button>
+          <button class="btn btn-primary" onclick="nextAllStep()">המשך לאינטרנט ←</button>
         </div>
       </div>
 
       <div class="all-step-panel" data-all-panel="2">
         <div class="field-group">
-          <label class="field-label">إنترنت / ألياف - الشركة الحالية</label>
+          <label class="field-label">אינטרנט / סיבים - חברה נוכחית</label>
           <select class="all-provider-select" data-cat="fiber"><option value="" disabled selected>בחרו חברה</option></select>
         </div>
         <div class="field-group">
-          <label class="field-label">كم تدفعون شهريًا على الإنترنت؟</label>
+          <label class="field-label">כמה משלמים בחודש על אינטרנט?</label>
           <div class="price-input-wrap">
             <input type="number" class="all-price-input" data-cat="fiber" placeholder="לדוגמא: 100" min="1" oninput="updateAllSavings()">
             <span class="currency">₪</span>
           </div>
         </div>
         <div class="all-step-nav">
-          <button class="btn btn-back" onclick="prevAllStep()">→ رجوع</button>
-          <button class="btn btn-primary" onclick="nextAllStep()">← التالي: تلفزيون</button>
+          <button class="btn btn-back" onclick="prevAllStep()">חזרה →</button>
+          <button class="btn btn-primary" onclick="nextAllStep()">המשך לטלוויזיה ←</button>
         </div>
       </div>
 
       <div class="all-step-panel" data-all-panel="3">
         <div class="field-group">
-          <label class="field-label">تلفزيون - الشركة الحالية</label>
+          <label class="field-label">טלוויזיה - חברה נוכחית</label>
           <select class="all-provider-select" data-cat="tv"><option value="" disabled selected>בחרו חברה</option></select>
         </div>
         <div class="field-group">
-          <label class="field-label">كم تدفعون شهريًا على التلفزيون؟</label>
+          <label class="field-label">כמה משלמים בחודש על טלוויזיה?</label>
           <div class="price-input-wrap">
             <input type="number" class="all-price-input" data-cat="tv" placeholder="לדוגמא: 150" min="1" oninput="updateAllSavings()">
             <span class="currency">₪</span>
           </div>
         </div>
         <div class="all-step-nav">
-          <button class="btn btn-back" onclick="prevAllStep()">→ رجوع</button>
-          <button class="btn btn-primary" onclick="nextAllStep()">← التالي: كهرباء</button>
+          <button class="btn btn-back" onclick="prevAllStep()">חזרה →</button>
+          <button class="btn btn-primary" onclick="nextAllStep()">המשך לחשמל ←</button>
         </div>
       </div>
 
       <div class="all-step-panel" data-all-panel="4">
         <div class="field-group">
-          <label class="field-label">كهرباء - الشركة الحالية</label>
+          <label class="field-label">חשמל - חברה נוכחית</label>
           <select class="all-provider-select" data-cat="electricity"><option value="" disabled selected>בחרו חברה</option></select>
         </div>
         <div class="field-group">
-          <label class="field-label">كم تدفعون شهريًا على الكهرباء؟</label>
+          <label class="field-label">כמה משלמים בחודש על חשמל?</label>
           <div class="price-input-wrap">
             <input type="number" class="all-price-input" data-cat="electricity" placeholder="לדוגמא: 300" min="1" oninput="updateAllSavings(); updateElectricityDiscount()">
             <span class="currency">₪</span>
           </div>
           <div id="electricityDiscountDisplay" class="electricity-discount" style="display:none;">
             <span class="electricity-discount-icon">⚡</span>
-            <span>خصم تقديري: </span><strong id="electricityDiscountAmount">0 ₪</strong><span> شهريًا</span>
+            <span>הנחה משוערת: </span><strong id="electricityDiscountAmount">0 ₪</strong><span> לחודש</span>
           </div>
         </div>
         <div class="all-step-nav">
-          <button class="btn btn-back" onclick="prevAllStep()">→ رجوع</button>
-          <button class="btn btn-primary" onclick="finishAllSteps()">← أظهروا لي التوفير الكامل</button>
+          <button class="btn btn-back" onclick="prevAllStep()">חזרה →</button>
+          <button class="btn btn-primary" onclick="finishAllSteps()">הראו לי את החיסכון המלא ←</button>
         </div>
       </div>
     </div>
     <div class="field-group" id="priceGroup">
-      <label class="field-label" for="currentPrice" id="priceLabel">كم تدفعون شهريًا؟</label>
+      <label class="field-label" for="currentPrice" id="priceLabel">כמה אתם משלמים בחודש?</label>
       <div class="price-input-wrap">
         <input type="number" id="currentPrice" placeholder="לדוגמא: 120" min="1">
         <span class="currency">&#8362;</span>
       </div>
       <div class="total-lines-calc" id="totalLinesCalc" style="display:none">
-        <span>المجموع لكل الخطوط:</span> <strong id="totalLinesAmount">0 ₪</strong> <span>شهريًا</span>
+        <span>סה״כ לכל הקווים:</span> <strong id="totalLinesAmount">0 ₪</strong> <span>לחודש</span>
       </div>
     </div>
-    <button class="btn btn-primary" id="btnStep1" disabled onclick="goToStep(2)">أظهروا لي كم يمكنني التوفير</button>
+    <button class="btn btn-primary" id="btnStep1" disabled onclick="goToStep(2)">הראו לי כמה אני יכול לחסוך</button>
     </div>
   </div>
 
@@ -1880,43 +1880,43 @@ fbq('init','649955583775570');fbq('track','PageView');
   <div class="step" id="step2">
     <div class="result-box" id="resultBox"></div>
     <button class="btn btn-cta" onclick="goToStep(3)">
-      <span class="btn-cta-text">الانتقال للتسجيل</span>
-      <span class="btn-cta-sub">ومزايا إضافية منّا</span>
+      <span class="btn-cta-text">מעבר להצטרפות</span>
+      <span class="btn-cta-sub">ולהטבה נוספת מאיתנו</span>
       <span class="btn-cta-arrow"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 5 5 12 12 19"/></svg></span>
     </button>
-    <button class="btn btn-secondary" onclick="goToStep(1)">رجوع لتعديل التفاصيل</button>
+    <button class="btn btn-secondary" onclick="goToStep(1)">חזרה לשינוי פרטים</button>
   </div>
 
   <!-- Step 3: Contact -->
   <div class="step" id="step3">
-    <h2>اتركوا تفاصيلكم وسنعود إليكم</h2>
+    <h2>השאירו פרטים ונחזור אליכם</h2>
     <div class="contact-fields">
       <div class="field-group">
-        <label class="field-label" for="fullName">الاسم الكامل</label>
-        <input type="text" id="fullName" placeholder="الاسم الكامل" pattern="^[a-zA-Zא-ת\s'\-]+$">
-        <span class="name-error" id="nameError">يجب إدخال حروف فقط، بدون أرقام أو رموز خاصة</span>
+        <label class="field-label" for="fullName">שם מלא</label>
+        <input type="text" id="fullName" placeholder="ישראל ישראלי" pattern="^[a-zA-Zא-ת\s'\-]+$">
+        <span class="name-error" id="nameError">יש להזין אותיות בלבד, ללא מספרים או תווים מיוחדים</span>
       </div>
       <div class="field-group">
-        <label class="field-label" for="phone">هاتف</label>
+        <label class="field-label" for="phone">טלפון</label>
         <input type="tel" id="phone" placeholder="050-0000000" dir="ltr" maxlength="11" pattern="^0(5[0-9]\d{7}|[2-9]\d{7})$">
-        <span class="phone-error" id="phoneError">يجب إدخال رقم هاتف إسرائيلي صحيح</span>
+        <span class="phone-error" id="phoneError">יש להזין מספר טלפון ישראלי תקין</span>
       </div>
     </div>
     <label class="consent-label">
       <input type="checkbox" id="consentCheck" onchange="validateStep3()">
-      <span>أوافق على <a href="javascript:void(0)" class="consent-link" onclick="event.preventDefault(); document.getElementById('consentDetails').classList.toggle('show');">شروط الاستخدام</a></span>
+      <span>אני מסכים/ה ל<a href="javascript:void(0)" class="consent-link" onclick="event.preventDefault(); document.getElementById('consentDetails').classList.toggle('show');">תנאי השימוש</a></span>
     </label>
     <div class="consent-details" id="consentDetails">
-      <p>بالضغط على "أرسلوا لي عرضًا" أوافق على:</p>
+      <p>בלחיצה על "שלחו לי הצעה" אני מאשר/ת:</p>
       <ul>
-        <li>استلام عروض أسعار لباقات الاتصالات</li>
-        <li>التواصل عبر الهاتف أو الرسائل</li>
-        <li>حفظ التفاصيل لغرض تقديم الخدمة</li>
+        <li>קבלת הצעות מחיר לחבילות תקשורת</li>
+        <li>יצירת קשר טלפוני או בהודעה</li>
+        <li>שמירת הפרטים לצורך מתן השירות</li>
       </ul>
-      <p>يمكن الإلغاء في أي وقت بالتواصل معنا.</p>
+      <p>ניתן לבטל בכל עת בפנייה אלינו.</p>
     </div>
-    <button class="btn btn-primary" id="btnSubmit" disabled onclick="submitLead()">أرسلوا لي عرضًا</button>
-    <button class="btn btn-secondary" onclick="goToStep(2)">رجوع للنتائج</button>
+    <button class="btn btn-primary" id="btnSubmit" disabled onclick="submitLead()">שלחו לי הצעה</button>
+    <button class="btn btn-secondary" onclick="goToStep(2)">חזרה לתוצאות</button>
   </div>
 
   <!-- Step 4: Success -->
@@ -1924,8 +1924,8 @@ fbq('init','649955583775570');fbq('track','PageView');
     <div class="success-check">
       <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
     </div>
-    <h2>تم إرسال التفاصيل بنجاح!</h2>
-    <p style="text-align:center;color:var(--text-secondary);margin:0">سيتواصل معكم ممثلنا قريبًا مع العرض الأفضل.</p>
+    <h2>הפרטים נשלחו בהצלחה!</h2>
+    <p style="text-align:center;color:var(--text-secondary);margin:0">נציג שלנו יחזור אליכם בהקדם עם ההצעה המשתלמת ביותר.</p>
   </div>
 </div>
 
@@ -1942,12 +1942,12 @@ fbq('init','649955583775570');fbq('track','PageView');
       <div class="app-dl-badge-text"><small>GET IT ON</small><strong>Google Play</strong></div>
     </a>
   </div>
-  <div class="app-dl-text">حمّلوا تطبيق <span>PingWin</span><br>واحصلوا على مكافأة عن كل باقة!</div>
+  <div class="app-dl-text">הורידו את <span>PingWin</span><br>וקבלו תגמול על כל חבילה!</div>
   </div>
 </div>
 
 <div class="footer">
-  <span>&copy; 2026 zolzolzol.co.il - جميع الحقوق محفوظة</span>
+  <span>&copy; 2026 zolzolzol.co.il - כל הזכויות שמורות</span>
 </div>
 
 </div><!-- .page-content -->
@@ -1961,35 +1961,35 @@ fbq('init','649955583775570');fbq('track','PageView');
       <div class="modal-success-icon">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
       </div>
-      <h3>تم إرسال التفاصيل بنجاح!</h3>
+      <h3>הפרטים נשלחו בהצלחה!</h3>
       <img src="pingwin-logo-new.webp" alt="PingWin" class="modal-logo-img">
-      <p>عن كل باقة اتصالات تنضمون إليها من خلالنا،<br>تحصلون على مكافأة <strong>40 ₪</strong> لكل خط</p>
+      <p>על כל חבילת תקשורת שתצטרפו אליה דרכנו,<br>תקבלו תגמול של <strong>40 ₪</strong> לכל קו</p>
       <div class="modal-reward-box">
-        <div class="modal-reward-label">مجموع المكافأة المستحقة لكم</div>
+        <div class="modal-reward-label">סה״כ תגמול שמגיע לכם</div>
         <div class="modal-reward-amount" id="modalRewardAmount">40 ₪</div>
         <div class="modal-reward-detail" id="modalRewardDetail"></div>
       </div>
       <div class="modal-perks">
         <span class="modal-perk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>بدون التزام</span>
+          <span>ללא התחייבות</span>
         </span>
         <span class="modal-perk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>تسجيل مجاني</span>
+          <span>הרשמה בחינם</span>
         </span>
         <span class="modal-perk">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-          <span>أموال حقيقية</span>
+          <span>כסף אמיתי</span>
         </span>
       </div>
       <div style="width:60px;height:2px;background:linear-gradient(90deg,transparent,rgba(238,17,122,0.2),transparent);margin:0 auto 14px;border-radius:2px"></div>
-      <p style="font-weight:600;color:#3a3a5e">حمّلوا التطبيق واحصلوا على المكافأة!</p>
+      <p style="font-weight:600;color:#3a3a5e">הורידו את האפליקציה וקבלו את התגמול!</p>
       <a href="https://ping-win.co.il/invite?code=XRRBAS" target="_blank" rel="noopener" class="app-badge">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12" y2="18.01"/></svg>
-        <span>حمّلوا PingWin</span>
+        <span>הורידו את PingWin</span>
       </a>
-      <div class="modal-terms">*وفقًا للشروط والأحكام</div>
+      <div class="modal-terms">*בכפוף לתקנון</div>
     </div>
   </div>
 </div>
@@ -2057,7 +2057,7 @@ function buildCustomSelect(selectEl) {
 
   const trigger = document.createElement('div');
   trigger.className = 'custom-select-trigger';
-  trigger.innerHTML = '<span class="cs-placeholder">اختاروا شركة</span><svg class="cs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>';
+  trigger.innerHTML = '<span class="cs-placeholder">בחרו חברה</span><svg class="cs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>';
   wrap.appendChild(trigger);
 
   const overlay = document.createElement('div');
@@ -2067,7 +2067,7 @@ function buildCustomSelect(selectEl) {
   dropdown.className = 'cs-dropdown';
   const ddHeader = document.createElement('div');
   ddHeader.className = 'cs-dropdown-header';
-  ddHeader.innerHTML = '<span>اختاروا شركة</span><button class="cs-dropdown-close" type="button">✕</button>';
+  ddHeader.innerHTML = '<span>בחרו חברה</span><button class="cs-dropdown-close" type="button">✕</button>';
   dropdown.appendChild(ddHeader);
   const ddList = document.createElement('div');
   ddList.className = 'cs-dropdown-list';
@@ -2095,7 +2095,7 @@ function buildCustomSelect(selectEl) {
     const val = selectEl.value;
     const selectedOpt = selectEl.options[selectEl.selectedIndex];
     if (!val || (selectedOpt && selectedOpt.disabled)) {
-      trigger.innerHTML = '<span class="cs-placeholder">اختاروا شركة</span><svg class="cs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>';
+      trigger.innerHTML = '<span class="cs-placeholder">בחרו חברה</span><svg class="cs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>';
       trigger.classList.remove('has-value');
     } else {
       trigger.innerHTML = '<span class="cs-selected-item">' + companyIconHTML(val, 26) + selectedOpt.textContent + '</span><svg class="cs-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>';
@@ -2150,7 +2150,7 @@ initAllCustomSelects();
 
 async function fetchPackages(category) {
   try {
-    const url = API_BASE + '?source=merged&lang=ar&category=' + encodeURIComponent(category);
+    const url = API_BASE + '?source=merged&lang=he&category=' + encodeURIComponent(category);
     const res = await fetch(url);
     if (!res.ok) throw new Error('status ' + res.status);
     const data = await res.json();
@@ -2219,7 +2219,7 @@ serviceEl.addEventListener('change', () => {
   allProvidersGroup.style.display = isAll ? '' : 'none';
   priceGroup.style.display = isAll ? 'none' : '';
   btnStep1.style.display = isAll ? 'none' : '';
-  priceLabel.textContent = isCellular ? 'كم تدفعون لكل خط؟' : 'كم تدفعون شهريًا؟';
+  priceLabel.textContent = isCellular ? 'כמה משלמים לכל קו?' : 'כמה אתם משלמים בחודש?';
   document.getElementById('totalLinesCalc').style.display = 'none';
 
   if (!svc) {
@@ -2238,7 +2238,7 @@ serviceEl.addEventListener('change', () => {
     document.querySelectorAll('.all-provider-select').forEach(sel => {
       const cat = sel.dataset.cat;
       const companies = companiesByCategory[cat] || ['אחר'];
-      sel.innerHTML = '<option value="" disabled selected>' + 'اختاروا شركة' + '</option>';
+      sel.innerHTML = '<option value="" disabled selected>' + 'בחרו חברה' + '</option>';
       companies.forEach(c => {
         const opt = document.createElement('option');
         opt.value = c;
@@ -2251,7 +2251,7 @@ serviceEl.addEventListener('change', () => {
     document.getElementById('allTotalLinesCalc').style.display = 'none';
   } else {
     const companies = companiesByCategory[svc] || ['אחר'];
-    providerEl.innerHTML = '<option value="" disabled selected>' + 'اختاروا شركة' + '</option>';
+    providerEl.innerHTML = '<option value="" disabled selected>' + 'בחרו חברה' + '</option>';
     companies.forEach(c => {
       const opt = document.createElement('option');
       opt.value = c;
@@ -2375,8 +2375,8 @@ function updateAllSavings() {
   const display = document.getElementById('allSavingsDisplay');
   if (savings > 0) {
     display.style.display = '';
-    document.getElementById('allSavingsAmount').innerHTML = savings + ' ₪<small> / ' + 'شهريًا' + '</small>';
-    document.getElementById('allSavingsYear').textContent = 'حوالي ' + (savings * 12) + ' ₪ سنويًا!';
+    document.getElementById('allSavingsAmount').innerHTML = savings + ' ₪<small> / ' + 'לחודש' + '</small>';
+    document.getElementById('allSavingsYear').textContent = 'כ-' + (savings * 12) + ' ₪ בשנה!';
   } else {
     display.style.display = 'none';
   }
@@ -2459,9 +2459,9 @@ function validateStep3() {
 async function goToStep(n) {
   if (n === 2) {
     btnStep1.disabled = true;
-    btnStep1.textContent = 'جاري البحث عن باقات...';
+    btnStep1.textContent = 'מחפש חבילות...';
     await buildResult();
-    btnStep1.textContent = 'أظهروا لي كم يمكنني التوفير';
+    btnStep1.textContent = 'הראו לי כמה אני יכול לחסוך';
     validateStep1();
   }
   document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
@@ -2494,22 +2494,22 @@ async function buildResult() {
     box.innerHTML = `
       <div class="savings-badge">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        ${'وجدنا لكم خصمًا على الكهرباء!'}
+        ${'מצאנו לכם הנחה על חשמל!'}
       </div>
       <div class="result-summary">
-        <p class="result-summary-label">${'خصم تقديري 20%'}</p>
-        <p class="result-price">${newPrice} &#8362;<small> / ${'شهريًا'}</small></p>
-        <p class="result-summary-compare">${'بدلاً من'} ${price} ₪ ${'التي تدفعونها اليوم'}</p>
+        <p class="result-summary-label">${'הנחה משוערת של 20%'}</p>
+        <p class="result-price">${newPrice} &#8362;<small> / ${'לחודש'}</small></p>
+        <p class="result-summary-compare">${'במקום'} ${price} ₪ ${'שאתם משלמים היום'}</p>
       </div>
       <div class="savings-breakdown">
         <div class="savings-item">
           <span class="savings-item-amount">${discount} &#8362;</span>
-          <span class="savings-item-label">${'توفير شهري'}</span>
+          <span class="savings-item-label">${'חיסכון בחודש'}</span>
         </div>
         <div class="savings-divider"></div>
         <div class="savings-item">
           <span class="savings-item-amount">${yearSavings} &#8362;</span>
-          <span class="savings-item-label">${'توفير سنوي'}</span>
+          <span class="savings-item-label">${'חיסכון בשנה'}</span>
         </div>
       </div>
     `;
@@ -2527,26 +2527,26 @@ async function buildResult() {
     const savings = Math.round(totalCurrentPrice - totalNewPrice);
     const yearSavings = Math.round(savings * 12);
     const box = document.getElementById('resultBox');
-    const linesNote = numLines > 1 ? ` (${numLines}${' خطوط'})` : '';
+    const linesNote = numLines > 1 ? ` (${numLines}${' קווים'})` : '';
     box.innerHTML = `
       <div class="savings-badge">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        ${'وجدنا لكم باقة أرخص!'}
+        ${'מצאנו לכם חבילה זולה יותר!'}
       </div>
       <div class="result-summary">
-        <p class="result-summary-label">${'أرخص سعر وجدناه'}${linesNote}</p>
-        <p class="result-price">${totalNewPrice} &#8362;<small> / ${'شهريًا'}</small></p>
-        <p class="result-summary-compare">${'بدلاً من'} ${totalCurrentPrice} ₪ ${'التي تدفعونها اليوم'}</p>
+        <p class="result-summary-label">${'המחיר הזול ביותר שמצאנו'}${linesNote}</p>
+        <p class="result-price">${totalNewPrice} &#8362;<small> / ${'לחודש'}</small></p>
+        <p class="result-summary-compare">${'במקום'} ${totalCurrentPrice} ₪ ${'שאתם משלמים היום'}</p>
       </div>
       <div class="savings-breakdown">
         <div class="savings-item">
           <span class="savings-item-amount">${savings} &#8362;</span>
-          <span class="savings-item-label">${'توفير شهري'}</span>
+          <span class="savings-item-label">${'חיסכון בחודש'}</span>
         </div>
         <div class="savings-divider"></div>
         <div class="savings-item">
           <span class="savings-item-amount">${yearSavings} &#8362;</span>
-          <span class="savings-item-label">${'توفير سنوي'}</span>
+          <span class="savings-item-label">${'חיסכון בשנה'}</span>
         </div>
       </div>
     `;
@@ -2574,14 +2574,14 @@ async function buildResult() {
   const best = cheaper.length > 0 ? cheaper[0] : validPkgs.sort((a, b) => a.price - b.price)[0];
 
   if (!best) {
-    document.getElementById('resultBox').innerHTML = '<p style="text-align:center;color:var(--text-secondary)">' + 'لم نجد باقات مناسبة في هذه الفئة. يسعدنا التحقق لكم!' + '</p>';
+    document.getElementById('resultBox').innerHTML = '<p style="text-align:center;color:var(--text-secondary)">' + 'לא נמצאו חבילות מתאימות בקטגוריה זו. נשמח לבדוק עבורכם!' + '</p>';
     return;
   }
 
   const totalNewPrice = best.price * numLines;
   const details = buildDetails(best);
   const box = document.getElementById('resultBox');
-  const linesNote = numLines > 1 ? ` (${numLines}${' خطوط'})` : '';
+  const linesNote = numLines > 1 ? ` (${numLines}${' קווים'})` : '';
   const perLineNote = numLines > 1 ? `<small> לקו</small>` : '';
 
   if (isCellular) {
@@ -2591,31 +2591,31 @@ async function buildResult() {
       box.innerHTML = `
         <div class="savings-badge">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          ${'وجدنا لكم باقة أرخص!'}
+          ${'מצאנו לכם חבילה זולה יותר!'}
         </div>
         <div class="result-summary">
-          <p class="result-summary-label">${'أرخص سعر وجدناه'}${linesNote}</p>
-          <p class="result-price">${totalNewPrice} &#8362;<small> / ${'شهريًا'}</small></p>
-          <p class="result-summary-compare">${'بدلاً من'} ${totalCurrentPrice} ₪ ${'التي تدفعونها اليوم'}</p>
+          <p class="result-summary-label">${'המחיר הזול ביותר שמצאנו'}${linesNote}</p>
+          <p class="result-price">${totalNewPrice} &#8362;<small> / ${'לחודש'}</small></p>
+          <p class="result-summary-compare">${'במקום'} ${totalCurrentPrice} ₪ ${'שאתם משלמים היום'}</p>
         </div>
         <div class="savings-breakdown">
           <div class="savings-item">
             <span class="savings-item-amount">${savings} &#8362;</span>
-            <span class="savings-item-label">${'توفير شهري'}</span>
+            <span class="savings-item-label">${'חיסכון בחודש'}</span>
           </div>
           <div class="savings-divider"></div>
           <div class="savings-item">
             <span class="savings-item-amount">${yearSavings} &#8362;</span>
-            <span class="savings-item-label">${'توفير سنوي'}</span>
+            <span class="savings-item-label">${'חיסכון בשנה'}</span>
           </div>
         </div>
       `;
     } else {
       box.innerHTML = `
         <div class="result-summary">
-          <p class="result-summary-label">${'أرخص سعر وجدناه'}</p>
-          <p class="result-price">${totalNewPrice} &#8362;<small> / ${'شهريًا'}</small></p>
-          <p class="result-summary-compare">${'أنتم بسعر جيد بالفعل! لكن يسعدنا التحقق إذا كان هناك عرض أفضل.'}</p>
+          <p class="result-summary-label">${'המחיר הזול ביותר שמצאנו'}</p>
+          <p class="result-price">${totalNewPrice} &#8362;<small> / ${'לחודש'}</small></p>
+          <p class="result-summary-compare">${'אתם כבר במחיר טוב! אבל נשמח לבדוק עבורכם אם יש הצעה טובה יותר.'}</p>
         </div>
       `;
     }
@@ -2627,39 +2627,39 @@ async function buildResult() {
       : Math.round(best.price * 1.15 * 100) / 100;
     const estimatedSavings = Math.max(0, Math.round(price - weightedPrice));
     const estimatedYearSavings = estimatedSavings * 12;
-    const promoNote = `<p class="result-promo-note">${'* سعر عرض للأشهر الأولى'}${regularTotal ? '، بعد ذلك ' + regularTotal + ' ₪ شهريًا' : ''}</p>`;
+    const promoNote = `<p class="result-promo-note">${'* מחיר מבצע לחודשים הראשונים'}${regularTotal ? ', לאחר מכן ' + regularTotal + ' ₪ לחודש' : ''}</p>`;
 
     if (best.price < price) {
       box.innerHTML = `
         <div class="savings-badge">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-          ${'وجدنا لكم باقة أرخص!'}
+          ${'מצאנו לכם חבילה זולה יותר!'}
         </div>
         <div class="result-summary">
-          <p class="result-summary-label">${'أرخص سعر وجدناه'}</p>
-          <p class="result-price">${totalNewPrice} &#8362;<small> / ${'شهريًا'}</small></p>
+          <p class="result-summary-label">${'המחיר הזול ביותר שמצאנו'}</p>
+          <p class="result-price">${totalNewPrice} &#8362;<small> / ${'לחודש'}</small></p>
           ${promoNote}
-          <p class="result-summary-compare">${'بدلاً من'} ${price} ₪ ${'التي تدفعونها اليوم'}</p>
+          <p class="result-summary-compare">${'במקום'} ${price} ₪ ${'שאתם משלמים היום'}</p>
         </div>
         <div class="savings-breakdown">
           <div class="savings-item">
             <span class="savings-item-amount">${estimatedSavings} &#8362;</span>
-            <span class="savings-item-label">${'توفير تقديري شهري'}</span>
+            <span class="savings-item-label">${'חיסכון משוער בחודש'}</span>
           </div>
           <div class="savings-divider"></div>
           <div class="savings-item">
             <span class="savings-item-amount">${estimatedYearSavings} &#8362;</span>
-            <span class="savings-item-label">${'توفير تقديري سنوي'}</span>
+            <span class="savings-item-label">${'חיסכון משוער בשנה'}</span>
           </div>
         </div>
       `;
     } else {
       box.innerHTML = `
         <div class="result-summary">
-          <p class="result-summary-label">${'أرخص سعر وجدناه'}</p>
-          <p class="result-price">${totalNewPrice} &#8362;<small> / ${'شهريًا'}</small></p>
+          <p class="result-summary-label">${'המחיר הזול ביותר שמצאנו'}</p>
+          <p class="result-price">${totalNewPrice} &#8362;<small> / ${'לחודש'}</small></p>
           ${promoNote}
-          <p class="result-summary-compare">${'أنتم بسعر جيد بالفعل! لكن يسعدنا التحقق إذا كان هناك عرض أفضل.'}</p>
+          <p class="result-summary-compare">${'אתם כבר במחיר טוב! אבל נשמח לבדוק עבורכם אם יש הצעה טובה יותר.'}</p>
         </div>
       `;
     }
@@ -2676,27 +2676,27 @@ function buildAllResult(totalPrice, monthlySavings) {
     const price = parseInt(inp.value) || 0;
     const rate = allSavingsRates[cat] || 0.15;
     const catSavings = Math.round(price * rate);
-    const labels = ({ cellular: 'خلوي', fiber: 'إنترنت', tv: 'تلفزيون', electricity: 'كهرباء' });
+    const labels = ({ cellular: 'סלולר', fiber: 'אינטרנט', tv: 'טלוויזיה', electricity: 'חשמל' });
     if (price > 0) breakdown.push({ label: labels[cat], price, savings: catSavings });
   });
 
   let breakdownHtml = breakdown.map(b =>
     `<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--divider);">
       <span style="color:var(--text-secondary);font-size:0.9rem;">${b.label}: ${b.price} ₪</span>
-      <span style="color:var(--green-dark);font-weight:700;font-size:0.9rem;">${'توفير '}${b.savings} ₪</span>
+      <span style="color:var(--green-dark);font-weight:700;font-size:0.9rem;">${'חיסכון '}${b.savings} ₪</span>
     </div>`
   ).join('');
 
   box.innerHTML = `
     <div class="savings-badge">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-      ${'وجدنا لكم توفيرًا على جميع الخدمات!'}
+      ${'מצאנו לכם חיסכון על כל השירותים!'}
     </div>
     <div class="result-summary">
-      <p class="result-summary-label">${'إجمالي التوفير المقدّر'}</p>
-      <p class="result-price">${monthlySavings} &#8362;<small> / ${'شهريًا'}</small></p>
-      <p class="result-promo-note">${'* أسعار عروض للأشهر الأولى'}</p>
-      <p class="result-summary-compare">${'بدلاً من'} ${totalPrice} ₪ ${'ستدفعون حوالي '}${newPrice} ₪</p>
+      <p class="result-summary-label">${'החיסכון הכולל המשוער'}</p>
+      <p class="result-price">${monthlySavings} &#8362;<small> / ${'לחודש'}</small></p>
+      <p class="result-promo-note">${'* מחירי מבצע לחודשים הראשונים'}</p>
+      <p class="result-summary-compare">${'במקום'} ${totalPrice} ₪ ${'תשלמו כ-'}${newPrice} ₪</p>
     </div>
     <div style="margin:16px 0;padding:12px 16px;border-radius:14px;background:rgba(250,245,248,0.8);border:1px solid var(--divider);">
       ${breakdownHtml}
@@ -2704,12 +2704,12 @@ function buildAllResult(totalPrice, monthlySavings) {
     <div class="savings-breakdown">
       <div class="savings-item">
         <span class="savings-item-amount">${monthlySavings} &#8362;</span>
-        <span class="savings-item-label">${'توفير تقديري شهري'}</span>
+        <span class="savings-item-label">${'חיסכון משוער בחודש'}</span>
       </div>
       <div class="savings-divider"></div>
       <div class="savings-item">
         <span class="savings-item-amount">${yearSavings} &#8362;</span>
-        <span class="savings-item-label">${'توفير تقديري سنوي'}</span>
+        <span class="savings-item-label">${'חיסכון משוער בשנה'}</span>
       </div>
     </div>
   `;
@@ -2755,12 +2755,12 @@ function submitLead() {
     })
   }).catch(() => {});
 
-  fetch('https://www.callup.co/main/saveLandingLeadFiber', {
+  fetch('/api/lead', { // our backend forwards to CallUp
     method: 'POST',
     body: new URLSearchParams({
       phone_number: phone,
       fullname: name,
-      source: 'zolzolzol-landing-arabic'
+      source: 'zolzolzol-landing-hebrew'
     })
   }).catch(() => {});
 
@@ -2772,12 +2772,12 @@ function submitLead() {
   if (serviceEl.value === 'all') {
     const numLines = parseInt(document.getElementById('allNumLines').value) || 1;
     const cellularReward = perPackage * numLines;
-    detailParts.push(numLines + ' خطوط × ' + perPackage + ' ₪ (خلوي)');
+    detailParts.push(numLines + ' קווים × ' + perPackage + ' ₪ (סלולר)');
     totalReward = cellularReward;
     document.querySelectorAll('.all-price-input').forEach(inp => {
       if (inp.dataset.cat !== 'cellular') {
         totalReward += perPackage;
-        const catNames = {fiber: 'إنترنت', tv: 'تلفزيون', electricity: 'كهرباء'};
+        const catNames = {fiber: 'אינטרנט', tv: 'טלוויזיה', electricity: 'חשמל'};
         detailParts.push(perPackage + ' ₪ (' + (catNames[inp.dataset.cat] || inp.dataset.cat) + ')');
       }
     });
@@ -2785,7 +2785,7 @@ function submitLead() {
     const numLines = parseInt(numLinesEl.value) || 1;
     totalReward = perPackage * numLines;
     if (numLines > 1) {
-      detailParts.push(numLines + ' خطوط × ' + perPackage + ' ₪');
+      detailParts.push(numLines + ' קווים × ' + perPackage + ' ₪');
     }
   }
   document.getElementById('modalRewardAmount').textContent = totalReward + ' ₪';

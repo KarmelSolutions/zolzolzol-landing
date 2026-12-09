@@ -1,8 +1,8 @@
-# Builds cellcom-ar.html and cellcom-ru.html from cellcom.html (the Hebrew source).
-# Edit cellcom.html, then run:  python scripts/cellcom-i18n.py
+# Builds templates/cellcom-ar.html and templates/cellcom-ru.html from templates/cellcom.html (the Hebrew source).
+# Edit templates/cellcom.html, then run:  python scripts/cellcom-i18n.py
 import io, os, re, sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'templates')
 SRC = os.path.join(ROOT, 'cellcom.html')
 
 # Hebrew -> (Arabic, Russian). Applied longest-first so phrases win over the words inside them.

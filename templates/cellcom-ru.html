@@ -1048,6 +1048,7 @@ function wireForm(form, where) {
         phone_number: phone,
         fullname: name,
         source: 'zolzol-cellcom',
+        plan: form.plan.value,
         lang: document.documentElement.lang
       })
     }).catch(function() {});

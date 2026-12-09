@@ -8,6 +8,13 @@ const INTEREST = {
   'zolzol-fiber-check': 'סיבים',
 };
 const LANGS = new Set(['he', 'ar', 'ru']);
+// the Cellcom form's plan <select> values, labelled in Hebrew for the team on every language page
+const PLANS = {
+  unsure: 'עדיין לא בחר חבילה',
+  fiber: 'אינטרנט סיבים · 59 ₪',
+  triple: 'טריפל: אינטרנט + טלוויזיה · 79 ₪',
+  'triple-hbo': 'טריפל + HBO Max · 169 ₪',
+};
 
 export function validateLead(fields) {
   const name = String(fields.fullname ?? fields.name ?? '').trim();
@@ -17,7 +24,12 @@ export function validateLead(fields) {
   if (!name || name.length > 100) return { error: 'invalid name' };
   if (!/^\+?\d{9,13}$/.test(phone)) return { error: 'invalid phone' };
   if (!(source in INTEREST)) return { error: 'invalid source' };
-  return { lead: { name, phone, source, interest: INTEREST[source], ...(LANGS.has(lang) && { lang }) } };
+  const plan = PLANS[String(fields.plan ?? '')];
+  return { lead: {
+    name, phone, source, interest: INTEREST[source],
+    ...(LANGS.has(lang) && { lang }),
+    ...(plan && { notes: `חבילה שנבחרה: ${plan}` }),
+  } };
 }
 
 export async function POST(req) {

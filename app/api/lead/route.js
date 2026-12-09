@@ -20,7 +20,8 @@ export function validateLead(fields) {
   const name = String(fields.fullname ?? fields.name ?? '').trim();
   const phone = String(fields.phone_number ?? fields.phone ?? '').replace(/[\s-]/g, '');
   const source = String(fields.source ?? '');
-  const lang = String(fields.lang ?? '');
+  // the leads system files each lead in the form of its language; fiber-check leads always go to the Hebrew one
+  const lang = source === 'zolzol-fiber-check' ? 'he' : String(fields.lang ?? '');
   if (!name || name.length > 100) return { error: 'invalid name' };
   if (!/^\+?\d{9,13}$/.test(phone)) return { error: 'invalid phone' };
   if (!(source in INTEREST)) return { error: 'invalid source' };

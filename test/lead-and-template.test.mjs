@@ -7,7 +7,9 @@ import { validateLead } from '../app/api/lead/route.js';
 test('validateLead maps a page lead to the leads system fields', () => {
   assert.deepEqual(validateLead({ fullname: ' Анна ', phone_number: '053-111 2233', source: 'zolzol-cellcom', lang: 'ru' }),
     { lead: { name: 'Анна', phone: '0531112233', source: 'zolzol-cellcom', interest: 'סיבים סלקום', lang: 'ru' } });
-  assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzol-fiber-check', lang: 'xx' }).lead.lang, undefined);
+  assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzol-cellcom', lang: 'xx' }).lead.lang, undefined);
+  assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzolzol-landing-arabic', lang: 'ar' }).lead.lang, 'ar');
+  assert.equal(validateLead({ fullname: 'Анна', phone_number: '0501234567', source: 'zolzol-fiber-check', lang: 'ru' }).lead.lang, 'he');
   assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzol-cellcom', plan: 'triple' }).lead.notes,
     'חבילה שנבחרה: טריפל: אינטרנט + טלוויזיה · 79 ₪');
   assert.equal(validateLead({ fullname: 'a', phone_number: '0501234567', source: 'zolzol-cellcom', plan: 'bogus' }).lead.notes, undefined);

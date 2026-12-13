@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Share-preview image template (1200x630). Rendered to public/og/<page>.png by scripts/og/build.mjs -->
+<html>
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;900&family=Cairo:wght@600;800;900&family=Rubik:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body { font-family: Heebo, sans-serif; }
+  body.ar { font-family: Cairo, sans-serif; }
+  body.ru { font-family: Rubik, sans-serif; }
+  .card { position: relative; width: 1200px; height: 630px; padding: 64px 80px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+  .logos { display: flex; align-items: center; gap: 22px; }
+  .logos img { height: 64px; }
+  .x { width: 22px; height: 22px; position: relative; }
+  .x::before, .x::after { content: ''; position: absolute; inset: 10px 0; height: 3px; border-radius: 2px; background: currentColor; transform: rotate(45deg); }
+  .x::after { transform: rotate(-45deg); }
+  h1 { font-size: 86px; line-height: 1.08; font-weight: 900; letter-spacing: -1.5px; }
+  .ru h1 { font-size: 72px; letter-spacing: -1px; }
+  h1 em { font-style: normal; }
+  .foot { display: flex; align-items: center; gap: 18px; }
+  .pill { display: inline-flex; align-items: center; gap: 12px; padding: 18px 32px; border-radius: 999px; font-size: 32px; font-weight: 700; }
+  .domain { font-size: 26px; font-weight: 500; opacity: .7; }
+
+  /* zol zol zol: white with pink */
+  .zol { background: #fff; color: #2d2d2d; }
+  .zol::before { content: ''; position: absolute; width: 760px; height: 760px; inset-inline-start: -260px; bottom: -380px; border-radius: 50%; background: radial-gradient(circle, rgba(238,17,122,.16), transparent 65%); }
+  .zol::after { content: ''; position: absolute; width: 520px; height: 520px; inset-inline-end: -160px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(238,17,122,.10), transparent 65%); }
+  .zol h1 em { color: #ee117a; }
+  .zol .pill { background: #ee117a; color: #fff; box-shadow: 0 14px 34px rgba(238,17,122,.3); }
+  .zol .bar { position: absolute; inset-inline: 0; bottom: 0; height: 12px; background: #ee117a; }
+
+  /* cellcom: clean purple */
+  .cel { background: #9033f8; color: #fff; }
+  .cel::before { content: ''; position: absolute; width: 900px; height: 900px; inset-inline-end: -320px; top: -420px; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.22), transparent 62%); }
+  .cel::after { content: ''; position: absolute; inset: 0; background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 70%); }
+  .cel .logos { align-self: flex-start; background: #fff; color: #404040; padding: 18px 30px; border-radius: 22px; box-shadow: 0 20px 50px rgba(40,0,100,.3); }
+  .cel .logos img { height: 52px; }
+  .cel h1 em { color: #fff; background: linear-gradient(transparent 62%, rgba(255,255,255,.28) 62%); padding: 0 6px; }
+  .cel .pill { background: #fff; color: #9033f8; }
+  .cel .pill b { font-size: 46px; font-weight: 900; }
+  .card > * { position: relative; z-index: 1; }
+</style>
+</head>
+<body>
+<script>
+const PAGES = {
+  index:        { theme: 'zol', lang: 'he', dir: 'rtl', h1: 'גלו כמה אתם יכולים<br><em>לחסוך</em> בחשבון התקשורת', pill: 'השוואת חבילות בחינם ←', domain: 'zolzolzol.co.il' },
+  'landing-ar': { theme: 'zol', lang: 'ar', dir: 'rtl', h1: 'اكتشفوا كم يمكنكم <em>توفيره</em><br>في فاتورة الاتصالات', pill: 'مقارنة الباقات مجانًا ←', domain: 'zolzolzol.co.il' },
+  'fiber-check':{ theme: 'zol', lang: 'he', dir: 'rtl', h1: 'יש סיבים אופטיים<br><em>בבית שלכם?</em>', pill: 'בדיקת זמינות בחינם ←', domain: 'checkfiber.zolzolzol.co.il' },
+  cellcom:      { theme: 'cel', lang: 'he', dir: 'rtl', h1: 'האינטרנט <em>המהיר ביותר</em><br>במחיר הנמוך ביותר', pill: 'סיבים החל מ־<b>59 ₪</b> לחודש' },
+  'cellcom-ar': { theme: 'cel', lang: 'ar', dir: 'rtl', h1: 'الإنترنت <em>الأسرع</em><br>بالسعر الأقل', pill: 'ألياف ابتداءً من <b>59 ₪</b> شهريًا' },
+  'cellcom-ru': { theme: 'cel', lang: 'ru', dir: 'ltr', h1: 'Самый <em>быстрый интернет</em><br>по самой низкой цене', pill: 'Оптоволокно от <b>59 ₪</b> в месяц' },
+};
+const p = PAGES[new URLSearchParams(location.search).get('p')] || PAGES.index;
+document.documentElement.lang = p.lang; document.documentElement.dir = p.dir;
+document.body.className = p.lang;
+const logos = p.theme === 'cel'
+  ? '<img src="../../public/logo.png" alt=""><span class="x"></span><img src="../../public/logos/cellcom.png" alt="">'
+  : '<img src="../../public/logo.png" alt="">';
+document.body.insertAdjacentHTML('beforeend', `
+  <div class="card ${p.theme}">
+    <div class="logos">${logos}</div>
+    <h1>${p.h1}</h1>
+    <div class="foot"><span class="pill">${p.pill}</span>${p.domain ? `<span class="domain">${p.domain}</span>` : ''}</div>
+    ${p.theme === 'zol' ? '<div class="bar"></div>' : ''}
+  </div>`);
+</script>
+</body>
+</html>

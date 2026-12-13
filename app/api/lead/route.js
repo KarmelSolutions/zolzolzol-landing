@@ -1,6 +1,9 @@
 // Receives a lead from our pages and forwards it from the server to the leads system
 // (pingwin-tasks). The API key lives only in the LEADS_API_KEY env var, never in the browser.
+import { guardRequest, rateLimited } from '../../../lib/guard.js';
+
 const LEADS_URL = 'https://pingwin-tasks.vercel.app/api/leads';
+const MIN_FILL_MS = 3000; // a person can't open the page and type a name and phone faster than this
 const INTEREST = {
   'zolzolzol-landing-hebrew': 'השוואת חבילות תקשורת',
   'zolzolzol-landing-arabic': 'השוואת חבילות תקשורת',
@@ -16,14 +19,21 @@ const PLANS = {
   'triple-hbo': 'טריפל + HBO Max · 169 ₪',
 };
 
+// Israeli mobile (05X / 07X, 10 digits) or landline (02-04, 08-09, 9 digits)
+const PHONE = /^0(?:5\d{8}|7\d{8}|[2-489]\d{7})$/;
+// obviously made-up numbers: one digit repeated, or a 1234567-style run after the prefix
+const FAKE_PHONE = /^0\d{1,2}(\d)\1{6,}$|1234567|7654321/;
+// letters in any language plus spaces, apostrophes, hyphens and dots; at least 2 letters
+const NAME = /^(?=(?:.*\p{L}){2})[\p{L}\p{M}\s'"׳״.\-]{2,60}$/u;
+
 export function validateLead(fields) {
-  const name = String(fields.fullname ?? fields.name ?? '').trim();
-  const phone = String(fields.phone_number ?? fields.phone ?? '').replace(/[\s-]/g, '');
+  const name = String(fields.fullname ?? fields.name ?? '').trim().replace(/\s+/g, ' ');
+  const phone = String(fields.phone_number ?? fields.phone ?? '').replace(/[\s-]/g, '').replace(/^\+972/, '0');
   const source = String(fields.source ?? '');
   // the leads system files each lead in the form of its language; fiber-check leads always go to the Hebrew one
   const lang = source === 'zolzol-fiber-check' ? 'he' : String(fields.lang ?? '');
-  if (!name || name.length > 100) return { error: 'invalid name' };
-  if (!/^\+?\d{9,13}$/.test(phone)) return { error: 'invalid phone' };
+  if (!NAME.test(name) || /^(.)\1+$/u.test(name.replace(/\s/g, ''))) return { error: 'invalid name' };
+  if (!PHONE.test(phone) || FAKE_PHONE.test(phone)) return { error: 'invalid phone' };
   if (!(source in INTEREST)) return { error: 'invalid source' };
   const plan = PLANS[String(fields.plan ?? '')];
   const address = String(fields.address ?? '').replace(/\s+/g, ' ').trim().slice(0, 200);
@@ -39,7 +49,13 @@ export function validateLead(fields) {
   } };
 }
 
+// bots: posted faster than a person can fill the form, or without the page's timing field at all
+export const looksLikeBot = (fields) => !(Number(fields.elapsed) >= MIN_FILL_MS);
+
 export async function POST(req) {
+  const blocked = guardRequest(req);
+  if (blocked) return blocked;
+
   let fields;
   try {
     // pages send form-urlencoded; accept JSON too
@@ -50,8 +66,14 @@ export async function POST(req) {
     return Response.json({ error: 'bad body' }, { status: 400 });
   }
 
+  // answer bots as if it worked, so they get no signal to adapt to
+  if (looksLikeBot(fields)) return Response.json({ ok: true });
+
   const { lead, error } = validateLead(fields);
   if (error) return Response.json({ error }, { status: 400 });
+
+  // the same phone again within 10 minutes: accept quietly but don't send a duplicate
+  if (rateLimited(`phone:${lead.phone}`, 1, 10 * 60 * 1000)) return Response.json({ ok: true });
 
   if (!process.env.LEADS_API_KEY) {
     console.error('LEADS_API_KEY is not set; lead not sent', lead.source);

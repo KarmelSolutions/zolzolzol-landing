@@ -2762,7 +2762,8 @@ function submitLead() {
       phone_number: phone,
       fullname: name,
       source: 'zolzolzol-landing-hebrew',
-      lang: document.documentElement.lang
+      lang: document.documentElement.lang,
+      elapsed: Math.round(performance.now())
     })
   }).catch(() => {});
 

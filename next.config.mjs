@@ -11,6 +11,19 @@ const HOSTS = {
 const PAGES = ['landing-ar', 'fiber-check', 'cellcom', 'cellcom-ar', 'cellcom-ru'];
 
 export default {
+  poweredByHeader: false,
+  async headers() {
+    return [{
+      source: '/:path*',
+      headers: [
+        { key: 'X-Frame-Options', value: 'SAMEORIGIN' }, // no embedding our forms in other sites (clickjacking)
+        { key: 'X-Content-Type-Options', value: 'nosniff' },
+        { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+        // fiber-check's "check by my location" needs geolocation; nothing needs camera or mic
+        { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=(self)' },
+      ],
+    }];
+  },
   async rewrites() {
     return {
       beforeFiles: Object.entries(HOSTS).map(([host, page]) => ({

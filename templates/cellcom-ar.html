@@ -1035,8 +1035,8 @@ function wireForm(form, where) {
     var nameInput = form.querySelector('[name="name"]'); // form.name is the form's own name attribute
     var name = nameInput.value.trim();
     var phone = form.phone.value.replace(/[\s\-]/g, '');
-    if (!name) return fail('يرجى إدخال الاسم الكامل', nameInput);
-    if (!/^0\d{8,9}$/.test(phone)) return fail('يرجى إدخال رقم هاتف صحيح', form.phone);
+    if (name.replace(/[^\p{L}]/gu, '').length < 2) return fail('يرجى إدخال الاسم الكامل', nameInput);
+    if (!/^0(5\d{8}|7\d{8}|[2-489]\d{7})$/.test(phone)) return fail('يرجى إدخال رقم هاتف صحيح', form.phone);
     if (!form.consent.checked) return fail('يجب الموافقة على شروط الاستخدام للمتابعة', form.consent);
 
     var btn = form.querySelector('[type="submit"]');
@@ -1049,7 +1049,8 @@ function wireForm(form, where) {
         fullname: name,
         source: 'zolzol-cellcom',
         plan: form.plan.value,
-        lang: document.documentElement.lang
+        lang: document.documentElement.lang,
+        elapsed: Math.round(performance.now())
       })
     }).catch(function() {});
 

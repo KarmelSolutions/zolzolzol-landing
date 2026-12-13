@@ -21,15 +21,25 @@
   h1 em { font-style: normal; }
   .foot { display: flex; align-items: center; gap: 18px; }
   .pill { display: inline-flex; align-items: center; gap: 12px; padding: 18px 32px; border-radius: 999px; font-size: 32px; font-weight: 700; }
-  .domain { font-size: 26px; font-weight: 500; opacity: .7; }
 
-  /* zol zol zol: white with pink */
-  .zol { background: #fff; color: #2d2d2d; }
-  .zol::before { content: ''; position: absolute; width: 760px; height: 760px; inset-inline-start: -260px; bottom: -380px; border-radius: 50%; background: radial-gradient(circle, rgba(238,17,122,.16), transparent 65%); }
-  .zol::after { content: ''; position: absolute; width: 520px; height: 520px; inset-inline-end: -160px; top: -220px; border-radius: 50%; background: radial-gradient(circle, rgba(238,17,122,.10), transparent 65%); }
+  /* zol zol zol: split card, copy beside a pink visual panel */
+  .zol { flex-direction: row; justify-content: flex-start; gap: 48px; padding: 48px; background: #fbf7f9; color: #262626; }
+  .zol .copy { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 16px 8px; }
+  .zol .logos img { height: 56px; }
+  .zol h1 { font-size: 66px; line-height: 1.1; letter-spacing: -1px; }
+  .zol.ar h1 { font-size: 60px; line-height: 1.25; }
   .zol h1 em { color: #ee117a; }
-  .zol .pill { background: #ee117a; color: #fff; box-shadow: 0 14px 34px rgba(238,17,122,.3); }
-  .zol .bar { position: absolute; inset-inline: 0; bottom: 0; height: 12px; background: #ee117a; }
+  .zol .sub { margin-top: 18px; font-size: 27px; line-height: 1.4; font-weight: 500; color: #5b5b66; max-width: 600px; }
+  .zol .pill { align-self: flex-start; background: #ee117a; color: #fff; padding: 20px 34px; font-size: 30px; box-shadow: 0 16px 36px rgba(238,17,122,.32); }
+  .zol .panel { position: relative; width: 420px; flex: none; border-radius: 36px; overflow: hidden;
+    background: radial-gradient(120% 90% at 20% 0%, #ff5aa8 0%, #ee117a 45%, #b0005a 100%); color: #fff;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
+  .zol .panel::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.22) 1.5px, transparent 1.5px); background-size: 26px 26px; -webkit-mask-image: linear-gradient(to bottom, #000, transparent 75%); }
+  .zol .big { position: relative; width: 200px; height: 200px; border-radius: 50%; background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.4);
+    display: grid; place-items: center; font-size: 110px; font-weight: 900; line-height: 1; box-shadow: 0 24px 60px rgba(90,0,45,.35); }
+  .zol .big svg { width: 110px; height: 110px; }
+  .zol .chips { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 0 28px; }
+  .zol .chips span { padding: 10px 18px; border-radius: 999px; background: #fff; color: #ee117a; font-size: 22px; font-weight: 700; }
 
   /* cellcom: clean purple */
   .cel { background: #9033f8; color: #fff; }
@@ -46,9 +56,9 @@
 <body>
 <script>
 const PAGES = {
-  index:        { theme: 'zol', lang: 'he', dir: 'rtl', h1: 'גלו כמה אתם יכולים<br><em>לחסוך</em> בחשבון התקשורת', pill: 'השוואת חבילות בחינם ←', domain: 'zolzolzol.co.il' },
-  'landing-ar': { theme: 'zol', lang: 'ar', dir: 'rtl', h1: 'اكتشفوا كم يمكنكم <em>توفيره</em><br>في فاتورة الاتصالات', pill: 'مقارنة الباقات مجانًا ←', domain: 'zolzolzol.co.il' },
-  'fiber-check':{ theme: 'zol', lang: 'he', dir: 'rtl', h1: 'יש סיבים אופטיים<br><em>בבית שלכם?</em>', pill: 'בדיקת זמינות בחינם ←', domain: 'checkfiber.zolzolzol.co.il' },
+  index:        { theme: 'zol', lang: 'he', dir: 'rtl', h1: 'משלמים יותר מדי<br>על <em>סלולר ואינטרנט?</em>', sub: 'משווים בשבילכם את כל החברות ומוצאים את החבילה הכי זולה, בחינם.', pill: 'בדקו כמה תחסכו ←', big: '₪', chips: ['סלולר', 'אינטרנט', 'טלוויזיה', 'חשמל'] },
+  'landing-ar': { theme: 'zol', lang: 'ar', dir: 'rtl', h1: 'تدفعون أكثر من اللازم<br>على <em>الخلوي والإنترنت؟</em>', sub: 'نقارن لكم جميع الشركات ونجد الباقة الأرخص، مجانًا.', pill: 'اكتشفوا كم ستوفّرون ←', big: '₪', chips: ['خلوي', 'إنترنت', 'تلفزيون', 'كهرباء'] },
+  'fiber-check':{ theme: 'zol', lang: 'he', dir: 'rtl', h1: 'הסיב כבר הגיע<br><em>לבניין שלכם?</em>', sub: 'בודקים בחינם מול בזק ו־IBC, ומחברים אתכם לאינטרנט סיבים במחיר הכי משתלם.', pill: 'בדקו את הכתובת שלכם ←', big: 'fiber', chips: ['בזק', 'IBC', 'בלי התחייבות'] },
   cellcom:      { theme: 'cel', lang: 'he', dir: 'rtl', h1: 'האינטרנט <em>המהיר ביותר</em><br>במחיר הנמוך ביותר', pill: 'סיבים החל מ־<b>59 ₪</b> לחודש' },
   'cellcom-ar': { theme: 'cel', lang: 'ar', dir: 'rtl', h1: 'الإنترنت <em>الأسرع</em><br>بالسعر الأقل', pill: 'ألياف ابتداءً من <b>59 ₪</b> شهريًا' },
   'cellcom-ru': { theme: 'cel', lang: 'ru', dir: 'ltr', h1: 'Самый <em>быстрый интернет</em><br>по самой низкой цене', pill: 'Оптоволокно от <b>59 ₪</b> в месяц' },
@@ -59,12 +69,23 @@ document.body.className = p.lang;
 const logos = p.theme === 'cel'
   ? '<img src="../../public/logo.png" alt=""><span class="x"></span><img src="../../public/logos/cellcom.png" alt="">'
   : '<img src="../../public/logo.png" alt="">';
-document.body.insertAdjacentHTML('beforeend', `
-  <div class="card ${p.theme}">
+const FIBER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1.2" fill="currentColor"/></svg>';
+document.body.insertAdjacentHTML('beforeend', p.theme === 'zol' ? `
+  <div class="card zol ${p.lang}">
+    <div class="copy">
+      <div class="logos">${logos}</div>
+      <div><h1>${p.h1}</h1><p class="sub">${p.sub}</p></div>
+      <span class="pill">${p.pill}</span>
+    </div>
+    <div class="panel">
+      <div class="big">${p.big === 'fiber' ? FIBER : p.big}</div>
+      <div class="chips">${p.chips.map((c) => `<span>${c}</span>`).join('')}</div>
+    </div>
+  </div>` : `
+  <div class="card cel">
     <div class="logos">${logos}</div>
     <h1>${p.h1}</h1>
-    <div class="foot"><span class="pill">${p.pill}</span>${p.domain ? `<span class="domain">${p.domain}</span>` : ''}</div>
-    ${p.theme === 'zol' ? '<div class="bar"></div>' : ''}
+    <div class="foot"><span class="pill">${p.pill}</span></div>
   </div>`);
 </script>
 </body>

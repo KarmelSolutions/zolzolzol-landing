@@ -2448,7 +2448,8 @@ function validateStep3() {
   const nameVal = fullNameEl.value.trim();
   const nameOk = nameVal.length >= 2 && /^[a-zA-Zא-ת֐-׿؀-ۿЀ-ӿ\s'"\-]+$/.test(nameVal);
   const cleanPhone = phoneEl.value.replace(/[\s\-]/g, '');
-  const phoneOk = /^05[0-9]\d{7}$/.test(cleanPhone) || /^0[2-9]\d{7}$/.test(cleanPhone);
+  // real Israeli prefixes only (mobile 05X, VoIP 07X, landline 02-04/08/09), and no made-up numbers like 0500000000; same rule as the server
+  const phoneOk = /^0(5[0-689]\d{7}|7[2-9]\d{7}|[23489]\d{7})$/.test(cleanPhone) && !/^0\d{1,2}(\d)\1{6,}$|1234567|7654321/.test(cleanPhone);
   const consentOk = document.getElementById('consentCheck').checked;
   const phoneErr = document.getElementById('phoneError');
   const nameErr = document.getElementById('nameError');

@@ -1781,7 +1781,7 @@ document.getElementById('leadForm').addEventListener('submit', function(e) {
   nameField.classList.remove('is-invalid'); phoneField.classList.remove('is-invalid');
 
   if (name.replace(/[^\p{L}]/gu, '').length < 2) { nameErr.textContent = 'נא להזין שם מלא'; nameErr.hidden = false; nameField.classList.add('is-invalid'); return; }
-  if (!/^0(5\d{8}|7\d{8}|[2-489]\d{7})$/.test(phone)) { phoneErr.textContent = 'נא להזין מספר טלפון תקין'; phoneErr.hidden = false; phoneField.classList.add('is-invalid'); return; }
+  if (!(/^0(5[0-689]\d{7}|7[2-9]\d{7}|[23489]\d{7})$/.test(phone) && !/^0\d{1,2}(\d)\1{6,}$|1234567|7654321/.test(phone))) { phoneErr.textContent = 'נא להזין מספר טלפון תקין'; phoneErr.hidden = false; phoneField.classList.add('is-invalid'); return; }
   var consentWrap = document.getElementById('consentWrap');
   var consentErr = document.getElementById('leadConsentError');
   consentWrap.classList.remove('is-invalid'); consentErr.hidden = true;

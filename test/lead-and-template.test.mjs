@@ -19,6 +19,7 @@ test('validateLead maps a page lead to the leads system fields', () => {
     'כתובת שנבדקה: דיזנגוף 12, תל אביב (אין סיבים)');
   assert.equal(validateLead({ ...ok, phone_number: '+972 52-846-1937' }).lead.phone, '0528461937');
   assert.equal(validateLead({ ...ok, phone_number: '03-6849213' }).lead.phone, '036849213');
+  for (const p of ['0598461937', '0568461937', '0778461937', '048461937', '098461937']) assert.ok(validateLead({ ...ok, phone_number: p }).lead, p);
   assert.equal(validateLead({ ...ok, fullname: "عبد الله" }).lead.name, 'عبد الله');
 });
 
@@ -26,7 +27,7 @@ test('validateLead rejects junk names and fake or invalid phones', () => {
   for (const fullname of ['', 'a', 'aaaa', '12345', 'Dana 2', 'http://spam.com', 'x'.repeat(61)]) {
     assert.ok(validateLead({ ...ok, fullname }).error, fullname);
   }
-  for (const phone_number of ['12', '0500000000', '0501234567', '0511111111', '0123456789', '061234567', '05284619371']) {
+  for (const phone_number of ['12', '0500000000', '0501234567', '0511111111', '0123456789', '061234567', '05284619371', '0578461937', '0708461937', '0718461937', '058461937', '058-846-19']) {
     assert.ok(validateLead({ ...ok, phone_number }).error, phone_number);
   }
   assert.ok(validateLead({ ...ok, source: 'evil' }).error);

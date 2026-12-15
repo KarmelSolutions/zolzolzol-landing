@@ -19,8 +19,8 @@ const PLANS = {
   'triple-hbo': 'טריפל + HBO Max · 169 ₪',
 };
 
-// Israeli mobile (05X / 07X, 10 digits) or landline (02-04, 08-09, 9 digits)
-const PHONE = /^0(?:5\d{8}|7\d{8}|[2-489]\d{7})$/;
+// real Israeli prefixes: mobile 050-056/058/059, VoIP 072-079, landline 02-04/08/09 (the pages check the same)
+const PHONE = /^0(?:5[0-689]\d{7}|7[2-9]\d{7}|[23489]\d{7})$/;
 // obviously made-up numbers: one digit repeated, or a 1234567-style run after the prefix
 const FAKE_PHONE = /^0\d{1,2}(\d)\1{6,}$|1234567|7654321/;
 // letters in any language plus spaces, apostrophes, hyphens and dots; at least 2 letters

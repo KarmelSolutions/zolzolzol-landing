@@ -54,8 +54,8 @@ test('guard blocks other sites, oversized bodies and floods', () => {
   assert.equal(guardRequest(req({ origin: 'https://evil.example' })).status, 403);
   assert.equal(guardRequest(req({ origin: 'https://checkfiber.zolzolzol.co.il', 'content-length': '20000' })).status, 413);
   const flood = { origin: 'https://checkfiber.zolzolzol.co.il', 'x-forwarded-for': '203.0.113.9' };
-  const codes = Array.from({ length: 6 }, () => guardRequest(req(flood))?.status ?? 200);
-  assert.deepEqual(codes, [200, 200, 200, 200, 200, 429]);
+  const codes = Array.from({ length: 21 }, () => guardRequest(req(flood))?.status ?? 200);
+  assert.deepEqual(codes, [...Array(20).fill(200), 429]);
 });
 
 test('POST drops bots and duplicate phones without calling the leads system', async () => {

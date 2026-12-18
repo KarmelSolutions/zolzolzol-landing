@@ -21,10 +21,12 @@ test('validateLead maps a page lead to the leads system fields', () => {
   assert.equal(validateLead({ ...ok, phone_number: '03-6849213' }).lead.phone, '036849213');
   for (const p of ['0598461937', '0568461937', '0778461937', '048461937', '098461937']) assert.ok(validateLead({ ...ok, phone_number: p }).lead, p);
   assert.equal(validateLead({ ...ok, fullname: "عبد الله" }).lead.name, 'عبد الله');
+  // anything the pages accept (2+ letters) must get through, or the lead is lost after the page says thanks
+  for (const n of ['محمد 2', 'Dana K.', 'יוסי (אבא)', 'Анна, мама', 'אבי 😊']) assert.ok(validateLead({ ...ok, fullname: n }).lead, n);
 });
 
 test('validateLead rejects junk names and fake or invalid phones', () => {
-  for (const fullname of ['', 'a', 'aaaa', '12345', 'Dana 2', 'http://spam.com', 'x'.repeat(61)]) {
+  for (const fullname of ['', 'a', '12345', 'http://spam.com', 'www.spam.co.il', '<b>hi</b>', 'x'.repeat(81)]) {
     assert.ok(validateLead({ ...ok, fullname }).error, fullname);
   }
   for (const phone_number of ['12', '0500000000', '0501234567', '0511111111', '0123456789', '061234567', '05284619371', '0578461937', '0708461937', '0718461937', '058461937', '058-846-19']) {

@@ -23,8 +23,8 @@ const PLANS = {
 const PHONE = /^0(?:5[0-689]\d{7}|7[2-9]\d{7}|[23489]\d{7})$/;
 // obviously made-up numbers: one digit repeated, or a 1234567-style run after the prefix
 const FAKE_PHONE = /^0\d{1,2}(\d)\1{6,}$|1234567|7654321/;
-// letters in any language plus spaces, apostrophes, hyphens and dots; at least 2 letters
-const NAME = /^(?=(?:.*\p{L}){2})[\p{L}\p{M}\s'"׳״.\-]{2,60}$/u;
+// same rule as the pages (at least 2 letters), so a name the page accepts is never dropped here; plus no links or markup
+const nameOk = (n) => n.length <= 80 && (n.match(/\p{L}/gu) ?? []).length >= 2 && !/https?:|www\.|[<>]/i.test(n);
 
 export function validateLead(fields) {
   const name = String(fields.fullname ?? fields.name ?? '').trim().replace(/\s+/g, ' ');
@@ -32,7 +32,7 @@ export function validateLead(fields) {
   const source = String(fields.source ?? '');
   // the leads system files each lead in the form of its language; fiber-check leads always go to the Hebrew one
   const lang = source === 'zolzol-fiber-check' ? 'he' : String(fields.lang ?? '');
-  if (!NAME.test(name) || /^(.)\1+$/u.test(name.replace(/\s/g, ''))) return { error: 'invalid name' };
+  if (!nameOk(name)) return { error: 'invalid name' };
   if (!PHONE.test(phone) || FAKE_PHONE.test(phone)) return { error: 'invalid phone' };
   if (!(source in INTEREST)) return { error: 'invalid source' };
   const plan = PLANS[String(fields.plan ?? '')];

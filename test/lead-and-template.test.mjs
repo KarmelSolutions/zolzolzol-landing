@@ -13,7 +13,7 @@ test('validateLead maps a page lead to the leads system fields', () => {
   assert.equal(validateLead({ ...ok, lang: 'xx' }).lead.lang, undefined);
   assert.equal(validateLead({ ...ok, source: 'zolzolzol-landing-arabic', lang: 'ar' }).lead.lang, 'ar');
   assert.equal(validateLead({ ...ok, source: 'zolzol-fiber-check', lang: 'ru' }).lead.lang, 'he');
-  assert.equal(validateLead({ ...ok, plan: 'triple' }).lead.notes, 'חבילה שנבחרה: טריפל: אינטרנט + טלוויזיה · 79 ₪');
+  assert.equal(validateLead({ ...ok, plan: 'triple' }).lead.notes, 'חבילה שנבחרה: טריפל: אינטרנט + סלקום TV · 79 ₪');
   assert.equal(validateLead({ ...ok, plan: 'bogus' }).lead.notes, undefined);
   assert.equal(validateLead({ ...ok, source: 'zolzol-fiber-check', address: '  דיזנגוף 12,\n תל אביב ', fiber: 'no' }).lead.notes,
     'כתובת שנבדקה: דיזנגוף 12, תל אביב (אין סיבים)');

@@ -49,7 +49,8 @@
   .cel .logos img { height: 52px; }
   .cel h1 em { color: #fff; background: linear-gradient(transparent 62%, rgba(255,255,255,.28) 62%); padding: 0 6px; }
   .cel .pill { background: #fff; color: #9033f8; }
-  .cel .pill b { font-size: 46px; font-weight: 900; }
+  .cel .pill b { font-size: 64px; font-weight: 900; color: #ee117a; }
+  .ru .cel .pill b, .cel.ru .pill b { font-size: 48px; }
   .card > * { position: relative; z-index: 1; }
 </style>
 </head>
@@ -59,9 +60,9 @@ const PAGES = {
   index:        { theme: 'zol', lang: 'he', dir: 'rtl', h1: 'משלמים יותר מדי<br>על <em>סלולר ואינטרנט?</em>', sub: 'משווים בשבילכם את כל החברות ומוצאים את החבילה הכי זולה, בחינם.', pill: 'בדקו כמה תחסכו ←', big: '₪', chips: ['סלולר', 'אינטרנט', 'טלוויזיה', 'חשמל'] },
   'landing-ar': { theme: 'zol', lang: 'ar', dir: 'rtl', h1: 'تدفعون أكثر من اللازم<br>على <em>الخلوي والإنترنت؟</em>', sub: 'نقارن لكم جميع الشركات ونجد الباقة الأرخص، مجانًا.', pill: 'اكتشفوا كم ستوفّرون ←', big: '₪', chips: ['خلوي', 'إنترنت', 'تلفزيون', 'كهرباء'] },
   'fiber-check':{ theme: 'zol', lang: 'he', dir: 'rtl', h1: 'הסיב כבר הגיע<br><em>לבניין שלכם?</em>', sub: 'בודקים בחינם מול בזק ו־IBC, ומחברים אתכם לאינטרנט סיבים במחיר הכי משתלם.', pill: 'בדקו את הכתובת שלכם ←', big: 'fiber', chips: ['בזק', 'IBC', 'בלי התחייבות'] },
-  cellcom:      { theme: 'cel', lang: 'he', dir: 'rtl', h1: 'האינטרנט <em>המהיר ביותר</em><br>במחיר הנמוך ביותר', pill: 'סיבים החל מ־<b>59 ₪</b> לחודש' },
-  'cellcom-ar': { theme: 'cel', lang: 'ar', dir: 'rtl', h1: 'الإنترنت <em>الأسرع</em><br>بالسعر الأقل', pill: 'ألياف ابتداءً من <b>59 ₪</b> شهريًا' },
-  'cellcom-ru': { theme: 'cel', lang: 'ru', dir: 'ltr', h1: 'Самый <em>быстрый интернет</em><br>по самой низкой цене', pill: 'Оптоволокно от <b>59 ₪</b> в месяц' },
+  cellcom:      { theme: 'cel', lang: 'he', dir: 'rtl', h1: 'האינטרנט <em>המהיר ביותר</em><br>במחיר הנמוך ביותר', pill: 'סיבים: <b>חודש ראשון חינם!</b>' },
+  'cellcom-ar': { theme: 'cel', lang: 'ar', dir: 'rtl', h1: 'الإنترنت <em>الأسرع</em><br>بالسعر الأقل', pill: 'ألياف: <b>الشهر الأول مجانًا!</b>' },
+  'cellcom-ru': { theme: 'cel', lang: 'ru', dir: 'ltr', h1: 'Самый <em>быстрый интернет</em><br>по самой низкой цене', pill: 'Оптоволокно: <b>первый месяц бесплатно!</b>' },
 };
 const p = PAGES[new URLSearchParams(location.search).get('p')] || PAGES.index;
 document.documentElement.lang = p.lang; document.documentElement.dir = p.dir;

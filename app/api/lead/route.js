@@ -14,9 +14,9 @@ const LANGS = new Set(['he', 'ar', 'ru']);
 // the Cellcom form's plan <select> values, labelled in Hebrew for the team on every language page
 const PLANS = {
   unsure: 'עדיין לא בחר חבילה',
-  fiber: 'אינטרנט סיבים · 59 ₪',
-  triple: 'טריפל: אינטרנט + טלוויזיה · 79 ₪',
-  'triple-hbo': 'טריפל + HBO Max · 169 ₪',
+  fiber: 'אינטרנט סיבים · חודש ראשון חינם',
+  triple: 'טריפל: אינטרנט + סלקום TV · 79 ₪',
+  'triple-sport': 'טריפל ספורט · 99 ₪',
 };
 
 // real Israeli prefixes: mobile 050-056/058/059, VoIP 072-079, landline 02-04/08/09 (the pages check the same)

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2a0f5c">
 <title>Оптоволокно Cellcom · вместе с Zol Zol Zol</title>
-<meta name="description" content="Оптоволоконный интернет Cellcom от 59 ₪ в месяц с сопровождением Zol Zol Zol. Оставьте контакты — мы перезвоним.">
+<meta name="description" content="Оптоволоконный интернет Cellcom: первый месяц бесплатно, далее 139 ₪ в месяц. С сопровождением Zol Zol Zol. Оставьте контакты — мы перезвоним.">
 <link rel="alternate" hreflang="he" href="https://zolzol-cellcom.vercel.app/">
 <link rel="alternate" hreflang="ar" href="https://zolzol-cellcom-ar.vercel.app/">
 <link rel="alternate" hreflang="ru" href="https://zolzol-cellcom-ru.vercel.app/">
@@ -327,41 +327,34 @@ h1, h2, h3, .price__num { font-family: 'Rubik', 'Heebo', system-ui, sans-serif; 
 .price-hero { border: 1px solid #efe7fb; }
 /* clean price card: small label, digits rising into place, then a speed bar filling purple -> pink */
 .hero__bottom .price-hero { padding: clamp(16px, 1.6vw, 22px) clamp(26px, 2.8vw, 40px) clamp(14px, 1.4vw, 18px); width: clamp(310px, 28vw, 400px); max-width: 100%; }
-/* clean pricing-table layout: [החל מ־ / big 59 ₪] | thin divider | [לחודש / первые 2 месяца] */
+/* offer: "first month", then a big "free" wiped in, with a brush line drawn under it */
 /* no card behind the price: it sits straight on the page */
 .hero__bottom .price-hero { background: transparent; border: 0; box-shadow: none; }
 .hero__bottom .price-hero.is-landed { animation: none; }
-/* frame: a thin gradient line above and below the price, drawn out from the center */
-.hero__bottom .price-hero::before,
-.hero__bottom .price-hero::after {
-  content: ''; position: absolute; left: 4%; right: 4%; inset-block: auto; z-index: 0;
-  height: 2px; border-radius: 2px; opacity: 1; filter: none;
-  background: linear-gradient(90deg, transparent, var(--purple) 25%, var(--pink) 75%, transparent);
-  transform: scaleX(0); animation: frame-draw .9s .4s cubic-bezier(.16,1,.3,1) forwards;
+.hero__bottom .price-hero::after { display: none; }
+.ph-price { display: flex; flex-direction: column; align-items: center; line-height: 1; }
+.ph-first { font-size: clamp(24px, 2.2vw, 34px); font-weight: 800; color: var(--brand-gray); white-space: nowrap; animation: rise .5s .6s both; }
+.ph-free { position: relative; display: block; animation: beat 4s 3s ease-in-out infinite; }
+@keyframes beat { 0%, 14%, 100% { transform: none; } 4% { transform: scale(1.07); } 8% { transform: scale(.99); } 11% { transform: scale(1.04); } }
+.ph-free__word {
+  /* the padding keeps Arabic marks inside the box the gradient is painted in */
+  display: block; padding: .12em .06em .1em;
+  font-family: 'Rubik', 'Cairo', sans-serif; font-size: clamp(92px, 8vw, 122px); font-weight: 900; line-height: .95; white-space: nowrap;
+  color: var(--pink);
+  background: linear-gradient(100deg, var(--purple) 0%, var(--pink) 40%, #ffc2dd 50%, var(--pink) 60%, var(--purple) 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  animation: wipe .7s .9s cubic-bezier(.65,0,.2,1) both, flow 5s linear infinite;
 }
-.hero__bottom .price-hero::before { top: 0; }
-.hero__bottom .price-hero::after { bottom: 0; animation-delay: .55s; }
-@keyframes frame-draw { to { transform: scaleX(1); } }
-@media (prefers-reduced-motion: reduce) { .hero__bottom .price-hero::before, .hero__bottom .price-hero::after { animation: none; transform: none; } }
-.ph-price { display: flex; align-items: center; justify-content: center; gap: clamp(16px, 1.8vw, 24px); line-height: 1; }
-.ph-main { display: flex; flex-direction: column; align-items: flex-start; }
-.ph-from { margin-bottom: 4px; font-size: 14px; font-weight: 600; color: #8a8a95; letter-spacing: .3px; animation: rise .5s .5s both; }
-/* digits must read left-to-right; the ₪ comes first in the markup so it sits on the left */
-.ph-num { display: flex; direction: ltr; align-items: flex-start; gap: 4px; }
-.ph-d {
-  display: inline-block;
-  font-family: 'Rubik', sans-serif; font-size: clamp(96px, 8.8vw, 132px); font-weight: 800; letter-spacing: -3px; line-height: .82;
-  color: var(--purple);
-  animation: digit-up .8s cubic-bezier(.16,1,.3,1) both;
-  animation-delay: calc(.6s + var(--i) * .12s);
-}
-@keyframes digit-up { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.ph-num sup { margin-top: .2em; font-family: 'Rubik', sans-serif; font-size: clamp(28px, 2.6vw, 38px); font-weight: 800; color: var(--purple); line-height: 1; animation: rise .5s .9s both; }
-.ph-div { align-self: stretch; width: 1px; background: linear-gradient(transparent, #e1d6f2 20%, #e1d6f2 80%, transparent); }
-.ph-unit { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; animation: rise .6s 1s both; }
-.ph-unit strong { font-size: clamp(20px, 1.8vw, 26px); font-weight: 800; color: var(--brand-gray); }
-.ph-unit span { font-size: 13px; font-weight: 500; line-height: 1.35; color: #8a8a95; }
-@media (prefers-reduced-motion: reduce) { .ph-d, .ph-from, .ph-unit, .ph-num sup { animation: none; } }
+@keyframes wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.ph-free__line { display: block; width: 100%; height: clamp(12px, 1.1vw, 17px); margin-top: -.1em; overflow: visible; fill: none; stroke: var(--pink); stroke-width: 7; stroke-linecap: round; }
+.ph-free__line path { stroke-dasharray: 1; animation: line-draw .6s 1.5s cubic-bezier(.65,0,.2,1) both; }
+@keyframes line-draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+/* Russian: the word is twice as long and runs left to right */
+:lang(ru) .ph-free__word { font-size: clamp(50px, 4.2vw, 64px); animation-name: wipe-ltr, flow; }
+:lang(ru) .ph-free__line { transform: scaleX(-1); }
+@keyframes wipe-ltr { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@media (prefers-reduced-motion: reduce) { .ph-first, .ph-free, .ph-free__word, .ph-free__line path { animation: none; } }
 .price-hero__note {
   margin: clamp(18px, 1.8vw, 24px) 0 0; display: inline-flex; align-items: center; gap: 5px;
   font-size: 10px; font-weight: 500; color: #9a9aa5; white-space: nowrap; letter-spacing: .2px;
@@ -540,8 +533,10 @@ h1, h2, h3, .price__num { font-family: 'Rubik', 'Heebo', system-ui, sans-serif; 
 }
 .plan__badge svg { width: 15px; height: 15px; fill: currentColor; }
 .plan h3 { margin: 16px 0 18px; font-size: 21px; font-weight: 800; color: var(--ink); }
-.plan__price { display: flex; align-items: baseline; gap: 8px; }
+.plan__price { display: flex; align-items: baseline; gap: 8px; min-height: clamp(51px, 4.5vw, 62px); }
 .plan__num { font-family: 'Rubik', sans-serif; font-size: clamp(56px, 5vw, 68px); font-weight: 800; line-height: .9; letter-spacing: -2px; color: var(--ink); }
+.plan__num--word { font-size: clamp(42px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -1px; color: var(--pink); }
+:lang(ru) .plan__num--word { font-size: 36px; }
 .plan__unit { font-size: 15px; font-weight: 700; color: var(--ink-soft); }
 .plan__when { align-self: flex-start; margin: 12px 0 22px; padding: 4px 10px; border-radius: 8px; background: #f6f3fa; font-size: 13px; font-weight: 600; color: var(--ink-soft); }
 .plan ul { list-style: none; margin: 0 0 26px; padding: 20px 0 0; border-top: 1px solid #eee8f6; display: grid; gap: 12px; flex: 1; }
@@ -736,13 +731,12 @@ fbq('init','650565464566970');fbq('track','PageView');
           <span class="cta__ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></span>
         </a>
         <div class="price-hero" id="priceHero">
-          <div class="ph-price" role="img" aria-label="от 59 ₪ в месяц, первые 2 месяца">
-            <span class="ph-main" aria-hidden="true">
-              <span class="ph-from">от</span>
-              <span class="ph-num"><sup>₪</sup><b class="ph-d" style="--i:0">5</b><b class="ph-d" style="--i:1">9</b></span>
-            </span>
-            <span class="ph-div" aria-hidden="true"></span>
-            <span class="ph-unit" aria-hidden="true"><strong>в месяц</strong><span>первые<br>2 месяца</span></span>
+          <div class="ph-price">
+            <span class="ph-first">Первый месяц</span>
+            <b class="ph-free">
+              <span class="ph-free__word">бесплатно!</span>
+              <svg class="ph-free__line" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M196 9C140 2 70 2 4 8"/></svg>
+            </b>
           </div>
         </div>
         <a class="cta cta--plans" href="#plans">
@@ -770,7 +764,7 @@ fbq('init','650565464566970');fbq('track','PageView');
           </li>
           <li class="reveal" style="--i:3">
             <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="13" rx="2"/><polyline points="17 2 12 7 7 2"/></svg></span>
-            <b>Трипл с HBO Max</b><span>Интернет + ТВ в одном пакете</span>
+            <b>Трипл с Cellcom TV</b><span>Интернет + ТВ в одном пакете</span>
           </li>
           <li class="reveal" style="--i:4">
             <span class="feat__ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span>
@@ -800,41 +794,41 @@ fbq('init','650565464566970');fbq('track','PageView');
           <span class="plan__badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>Самый популярный</span>
           <span class="plan__tag">Самый быстрый</span>
           <h3>Оптоволоконный интернет</h3>
-          <div class="plan__price"><span class="plan__num">59</span><span class="plan__unit">₪ в месяц</span></div>
-          <p class="plan__when">первые 2 месяца</p>
+          <div class="plan__price"><span class="plan__num plan__num--word">бесплатно</span><span class="plan__unit">первый месяц</span></div>
+          <p class="plan__when">далее 139 ₪ в месяц</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Скорость до 1000 Мбит/с</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Роутер Wi‑Fi 6 включён</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Месяцы 3–12: 129 ₪</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Второй год: 139 ₪</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Оптоволокно до 1000 Мбит/с</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Роутер и усилитель сигнала включены</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Безопасный интернет бесплатно</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Домашний телефон бесплатно</li>
           </ul>
           <button type="button" class="btn btn--primary" data-plan="fiber">Подключиться</button>
         </article>
         <article class="plan">
           <span class="plan__tag">С телевидением</span>
-          <h3>Трипл: интернет + ТВ</h3>
+          <h3>Трипл: интернет + Cellcom TV</h3>
           <div class="plan__price"><span class="plan__num">79</span><span class="plan__unit">₪ в месяц</span></div>
-          <p class="plan__when">первые 2 месяца</p>
+          <p class="plan__when">первые 2 месяца, далее 169 ₪ в месяц</p>
           <ul>
             <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Оптоволокно до 1000 Мбит/с</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>ТВ-приставка и роутер включены</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>HBO Max включён в пакет</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Месяцы 3–12: 169 ₪, второй год: 179 ₪</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Телевидение Cellcom TV</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Роутер и приставка включены</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Домашний телефон бесплатно</li>
           </ul>
           <button type="button" class="btn btn--primary" data-plan="triple">Подключиться</button>
         </article>
         <article class="plan">
-          <span class="plan__tag">Фиксированная цена</span>
-          <h3>Трипл + HBO Max</h3>
-          <div class="plan__price"><span class="plan__num">169</span><span class="plan__unit">₪ в месяц</span></div>
-          <p class="plan__when">Цена зафиксирована на 3 года</p>
+          <span class="plan__tag">Для любителей спорта</span>
+          <h3>Трипл Спорт</h3>
+          <div class="plan__price"><span class="plan__num">99</span><span class="plan__unit">₪ в месяц</span></div>
+          <p class="plan__when">первый месяц, далее 179 ₪ в месяц</p>
           <ul>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Цена не меняется 3 года</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>HBO Max бесплатно 3 месяца</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Оптоволокно + ТВ</li>
-            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Роутер и приставка включены</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Оптоволокно до 1000 Мбит/с</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Телевидение Cellcom TV</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>Роутер и 2 приставки включены</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>3 месяца Charlton в подарок</li>
           </ul>
-          <button type="button" class="btn btn--primary" data-plan="triple-hbo">Подключиться</button>
+          <button type="button" class="btn btn--primary" data-plan="triple-sport">Подключиться</button>
         </article>
       </div>
       <p class="plans__note">Установка бесплатна в домах от 5 квартир. В частном доме или здании до 4 квартир: 499 ₪. Без оплаты, если в здании уже есть оптоволокно. При наличии технической возможности.</p>
@@ -918,9 +912,9 @@ fbq('init','650565464566970');fbq('track','PageView');
     <label>Тариф</label>
     <select name="plan">
       <option value="unsure">Ещё не выбрал(а)</option>
-      <option value="fiber">Оптоволоконный интернет · 59 ₪</option>
-      <option value="triple">Трипл: интернет + ТВ · 79 ₪</option>
-      <option value="triple-hbo">Трипл + HBO Max · 169 ₪</option>
+      <option value="fiber">Оптоволоконный интернет · первый месяц бесплатно</option>
+      <option value="triple">Трипл: интернет + Cellcom TV · 79 ₪</option>
+      <option value="triple-sport">Трипл Спорт · 99 ₪</option>
     </select>
   </div>
   <div class="consent">
